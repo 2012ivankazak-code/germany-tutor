@@ -9,18 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&subset=cyrillic,latin-ext&display=swap" rel="stylesheet" />
   <style>
-    /* ==================== DESIGN TOKENS ==================== */
     :root {
       --bg: #FFFFFF;
       --bg-soft: #F7F7F5;
+      --border: #E4E4E0;
+      --border-strong: #CECEC8;
       --ink: #141414;
-      --muted: #595959;
-      --border: #E5E5E2;
-      --border-strong: #CFCFCB;
-      --accent: #1E3A4C;
-      --accent-hover: #152B39;
+      --muted: #5A5A56;
+      --accent: #1F3A4B;
+      --accent-hover: #162B38;
       --accent-soft: #EEF3F6;
-      --accent-border: #C7D7E0;
+      --accent-border: #C5D6E0;
       --danger: #B42318;
       --danger-soft: #FEF3F2;
       --radius: 12px;
@@ -95,22 +94,6 @@
       border: 0;
     }
 
-    .skip-link:focus {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 200;
-      width: auto;
-      height: auto;
-      clip: auto;
-      padding: 10px 16px;
-      background: var(--ink);
-      color: #FFFFFF;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
-    }
-
     .container {
       width: 100%;
       max-width: var(--max-w);
@@ -134,6 +117,7 @@
       font-weight: 500;
       line-height: 1.2;
       border: 1px solid transparent;
+      background: transparent;
       transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
       white-space: nowrap;
       min-height: 44px;
@@ -158,7 +142,7 @@
 
     .btn-secondary:hover {
       background: var(--bg-soft);
-      border-color: #A8A8A2;
+      border-color: #A6A69E;
     }
 
     .btn-inverted {
@@ -168,13 +152,23 @@
     }
 
     .btn-inverted:hover {
-      background: #F0F0EC;
+      background: #EFEFEB;
+    }
+
+    .btn-danger {
+      background: #FFFFFF;
+      color: var(--danger);
+      border-color: #F2B8B5;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
     }
 
     .btn-sm {
-      padding: 9px 14px;
+      padding: 8px 14px;
       font-size: 13px;
-      min-height: 38px;
+      min-height: 36px;
     }
 
     .btn-full {
@@ -184,6 +178,20 @@
     .btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-btn:hover {
+      color: var(--accent);
     }
 
     /* ==================== HEADER ==================== */
@@ -204,7 +212,10 @@
       gap: 12px;
     }
 
-    .brand {
+    .brand-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
       font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.02em;
@@ -213,7 +224,7 @@
       flex-shrink: 0;
     }
 
-    .brand:hover {
+    .brand-btn:hover {
       color: var(--accent);
     }
 
@@ -223,11 +234,13 @@
       gap: 4px;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 840px) {
       .desktop-nav { display: flex; }
     }
 
-    .nav-link {
+    .nav-btn {
+      background: none;
+      border: 0;
       padding: 8px 12px;
       font-size: 14px;
       color: var(--muted);
@@ -235,12 +248,12 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-link:hover {
+    .nav-btn:hover {
       color: var(--ink);
       background: var(--bg-soft);
     }
 
-    .nav-link.is-active {
+    .nav-btn.is-active {
       color: var(--ink);
       font-weight: 500;
       background: var(--bg-soft);
@@ -282,7 +295,7 @@
       background: var(--bg-soft);
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 840px) {
       .burger-btn { display: none; }
     }
 
@@ -303,31 +316,34 @@
       gap: 4px;
     }
 
-    .mobile-nav-link {
+    .mobile-nav-btn {
+      background: none;
+      border: 0;
+      text-align: left;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       font-size: 16px;
       color: var(--muted);
     }
 
-    .mobile-nav-link:hover,
-    .mobile-nav-link.is-active {
+    .mobile-nav-btn:hover,
+    .mobile-nav-btn.is-active {
       background: var(--bg-soft);
       color: var(--ink);
       font-weight: 500;
     }
 
-    /* ==================== PAGES & SECTIONS ==================== */
+    /* ==================== PAGE VIEWS & SECTIONS ==================== */
     main {
       flex: 1;
       width: 100%;
     }
 
-    .page {
+    .page-view {
       display: none;
     }
 
-    .page.is-active {
+    .page-view.is-active {
       display: block;
     }
 
@@ -490,16 +506,6 @@
       color: var(--muted);
     }
 
-    .inline-link {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .inline-link:hover {
-      color: var(--accent-hover);
-    }
-
     .photo-frame {
       border-radius: var(--radius);
       overflow: hidden;
@@ -509,7 +515,7 @@
 
     .photo-frame img {
       width: 100%;
-      height: 320px;
+      height: 340px;
       object-fit: cover;
     }
 
@@ -579,38 +585,6 @@
       border: 1px solid var(--border);
     }
 
-    .badge-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-
-    .format-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .format-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .format-foot {
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    /* ==================== SPLIT LAYOUT ==================== */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -849,13 +823,6 @@
       margin-bottom: 12px;
     }
 
-    .material-de {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent);
-      margin: 4px 0 0;
-    }
-
     .material-desc {
       margin: 10px 0 0;
       font-size: 14px;
@@ -881,7 +848,7 @@
       color: var(--accent);
     }
 
-    .input, .textarea {
+    .input, .textarea, .select {
       width: 100%;
       padding: 11px 14px;
       border: 1px solid var(--border-strong);
@@ -891,12 +858,12 @@
       color: var(--ink);
     }
 
-    .input:focus, .textarea:focus {
+    .input:focus, .textarea:focus, .select:focus {
       border-color: var(--accent);
       outline: none;
     }
 
-    .input.is-error, .textarea.is-error {
+    .input.is-error, .textarea.is-error, .select.is-error {
       border-color: var(--danger);
     }
 
@@ -919,12 +886,6 @@
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -964,18 +925,6 @@
     .choice-btn input:focus-visible + .choice-box {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-    }
-
-    .level-btn .choice-box {
-      padding: 8px 13px;
-      font-size: 13px;
-      min-height: 38px;
-    }
-
-    .level-btn input:checked + .choice-box {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
     }
 
     .teen-hint {
@@ -1091,11 +1040,6 @@
       font-size: 14px;
     }
 
-    .footer-links a:hover,
-    .footer-links button:hover {
-      color: var(--accent);
-    }
-
     .footer-bottom {
       padding-top: 20px;
       display: flex;
@@ -1114,21 +1058,7 @@
       gap: 18px;
     }
 
-    .text-btn {
-      background: none;
-      border: 0;
-      padding: 0;
-      color: inherit;
-      font-size: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .text-btn:hover {
-      color: var(--ink);
-    }
-
-    /* ==================== MODAL & CMS DRAWER ==================== */
+    /* ==================== MODALS & EDITOR DRAWER ==================== */
     .overlay {
       display: none;
       position: fixed;
@@ -1141,6 +1071,56 @@
       display: block;
     }
 
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(20, 20, 20, 0.48);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input {
+      padding-right: 84px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .password-toggle:hover {
+      color: var(--ink);
+    }
+
     .drawer {
       display: none;
       position: fixed;
@@ -1149,11 +1129,11 @@
       bottom: 0;
       z-index: 100;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       background: #FFFFFF;
       border-left: 1px solid var(--border);
       flex-direction: column;
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.14);
     }
 
     .drawer.is-open {
@@ -1171,10 +1151,11 @@
 
     .drawer-tabs {
       display: flex;
+      flex-wrap: wrap;
       border-bottom: 1px solid var(--border);
       background: var(--bg-soft);
-      padding: 0 22px;
-      gap: 8px;
+      padding: 0 16px;
+      gap: 4px;
     }
 
     .drawer-tab {
@@ -1182,7 +1163,7 @@
       border: 0;
       border-bottom: 2px solid transparent;
       padding: 12px 10px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted);
       margin-bottom: -1px;
@@ -1236,30 +1217,12 @@
       gap: 12px;
     }
 
-    /* ==================== INFO MODAL (STUB LINKS) ==================== */
-    .info-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 110;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(20, 20, 20, 0.45);
-    }
-
-    .info-modal.is-open {
-      display: flex;
-    }
-
-    .info-modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: #FFFFFF;
-      border-radius: var(--radius);
+    .cms-photo-preview {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      padding: 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
     }
 
     /* ==================== TOAST ==================== */
@@ -1288,20 +1251,18 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="sr-only skip-link">Перейти к содержанию</a>
-
   <!-- ==================== ШАПКА ==================== -->
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a href="#home" class="brand" data-nav="home">Deutsch mit Arina</a>
+        <button type="button" class="brand-btn" data-nav="home">Deutsch mit Arina</button>
 
         <nav class="desktop-nav" aria-label="Основная навигация">
-          <a href="#home" class="nav-link is-active" data-nav="home">Главная</a>
-          <a href="#lessons" class="nav-link" data-nav="lessons">Занятия</a>
-          <a href="#about" class="nav-link" data-nav="about">Обо мне</a>
-          <a href="#materials" class="nav-link" data-nav="materials">Материалы</a>
-          <a href="#contacts" class="nav-link" data-nav="contacts">Контакты</a>
+          <button type="button" class="nav-btn is-active" data-nav="home" aria-current="page">Главная</button>
+          <button type="button" class="nav-btn" data-nav="lessons">Занятия</button>
+          <button type="button" class="nav-btn" data-nav="about">Обо мне</button>
+          <button type="button" class="nav-btn" data-nav="materials">Материалы</button>
+          <button type="button" class="nav-btn" data-nav="contacts">Контакты</button>
         </nav>
 
         <div class="header-actions">
@@ -1331,11 +1292,11 @@
     <div id="mobile-menu" class="mobile-menu">
       <div class="container">
         <nav class="mobile-nav-list" aria-label="Мобильная навигация">
-          <a href="#home" class="mobile-nav-link is-active" data-nav="home">Главная</a>
-          <a href="#lessons" class="mobile-nav-link" data-nav="lessons">Занятия</a>
-          <a href="#about" class="mobile-nav-link" data-nav="about">Обо мне</a>
-          <a href="#materials" class="mobile-nav-link" data-nav="materials">Материалы</a>
-          <a href="#contacts" class="mobile-nav-link" data-nav="contacts">Контакты</a>
+          <button type="button" class="mobile-nav-btn is-active" data-nav="home">Главная</button>
+          <button type="button" class="mobile-nav-btn" data-nav="lessons">Занятия</button>
+          <button type="button" class="mobile-nav-btn" data-nav="about">Обо мне</button>
+          <button type="button" class="mobile-nav-btn" data-nav="materials">Материалы</button>
+          <button type="button" class="mobile-nav-btn" data-nav="contacts">Контакты</button>
         </nav>
       </div>
     </div>
@@ -1344,16 +1305,15 @@
   <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
   <main id="main-content" tabindex="-1">
 
-    <!-- ==================== СТРАНИЦА: ГЛАВНАЯ ==================== -->
-    <section class="page is-active" data-page="home" aria-label="Главная страница">
-      <!-- Первый экран -->
+    <!-- ==================== 1. ГЛАВНАЯ ==================== -->
+    <section id="page-home" class="page-view is-active" aria-label="Главная страница">
       <div class="section">
         <div class="container">
           <div class="hero-grid">
             <div>
               <p class="hero-meta">Онлайн-занятия · уровни 0–B2 · подростки от 10 лет и взрослые</p>
-              <h1 id="bind-hero-title">Немецкий с понятной целью и планом</h1>
-              <p id="bind-hero-subtitle" class="lead">
+              <h1 data-bind="heroTitle">Немецкий с понятной целью и планом</h1>
+              <p class="lead" data-bind="heroSubtitle">
                 Индивидуальные онлайн-занятия для подростков и взрослых: от первых шагов до разговорной практики и подготовки к экзаменам. Системно, без лишнего хаоса, с опорой на вашу задачу.
               </p>
               <div class="hero-actions">
@@ -1366,9 +1326,7 @@
               </div>
             </div>
 
-            <div id="hero-right-slot">
-              <!-- Заполняется типографической карточкой фактов или реальным фото, если указан URL -->
-            </div>
+            <div id="hero-right-slot"></div>
           </div>
         </div>
       </div>
@@ -1425,51 +1383,8 @@
         </div>
       </div>
 
-      <!-- Краткий блок форматов -->
-      <div class="section section-soft">
-        <div class="container">
-          <div class="section-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; max-width:none;">
-            <div>
-              <p class="eyebrow">Форматы</p>
-              <h2>Как можно заниматься</h2>
-            </div>
-            <button type="button" class="text-btn" style="color:var(--accent); font-size:14px; font-weight:500;" data-nav="lessons">
-              Все направления и подробности →
-            </button>
-          </div>
-          <div class="grid-2">
-            <article class="card format-card">
-              <div>
-                <div class="format-head">
-                  <h3>Индивидуальные занятия</h3>
-                  <span class="badge badge-accent">Основной формат</span>
-                </div>
-                <p>Программа строится вокруг вашей цели, исходного уровня и темпа. Последовательная работа с речью, письмом и пониманием языка.</p>
-              </div>
-              <div class="format-foot">
-                <span style="color:var(--muted)" data-bind="duration">55–60 минут</span>
-                <span><strong data-bind="price">20 €</strong> <span style="color:var(--muted)">/ занятие</span></span>
-              </div>
-            </article>
-            <article class="card format-card">
-              <div>
-                <div class="format-head">
-                  <h3>Пары и небольшие группы</h3>
-                  <span class="badge">По запросу</span>
-                </div>
-                <p>Возможны занятия в паре или небольшой группе, если участникам подходят общий уровень, цель и расписание.</p>
-              </div>
-              <div class="format-foot">
-                <span style="color:var(--muted)">Наличие набора и стоимость</span>
-                <strong>уточняются при обращении</strong>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
       <!-- О преподавателе -->
-      <div class="section">
+      <div class="section section-soft">
         <div class="container">
           <div class="split-grid">
             <div>
@@ -1488,62 +1403,52 @@
         </div>
       </div>
 
-      <!-- FAQ -->
-      <div class="section section-soft">
+      <!-- Частые вопросы -->
+      <div class="section">
         <div class="container">
           <div class="split-grid">
             <div>
               <p class="eyebrow">Вопросы</p>
               <h2>Частые вопросы</h2>
             </div>
-            <div class="faq-list" id="faq-list">
+            <div class="faq-list">
               <div class="faq-item">
-                <button type="button" class="faq-btn" data-action="toggle-faq" aria-expanded="false" aria-controls="faq-1">
-                  <span>С какими уровнями и возрастом вы работаете?</span>
-                  <span class="faq-icon" aria-hidden="true">▾</span>
-                </button>
-                <div id="faq-1" class="faq-panel">
-                  Я работаю с уровнями от нулевого до B2. Занятия подходят подросткам примерно от 10 лет и взрослым.
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <button type="button" class="faq-btn" data-action="toggle-faq" aria-expanded="false" aria-controls="faq-2">
+                <button type="button" class="faq-btn" data-faq="faq-1" aria-expanded="false" aria-controls="faq-1">
                   <span>Сколько длится занятие и какова стоимость?</span>
                   <span class="faq-icon" aria-hidden="true">▾</span>
                 </button>
-                <div id="faq-2" class="faq-panel">
-                  Индивидуальное онлайн-занятие длится <span data-bind="duration">55–60 минут</span> и стоит <span data-bind="price">20 €</span>. Условия абонементов обсуждаются индивидуально.
+                <div id="faq-1" class="faq-panel">
+                  Индивидуальное онлайн-занятие длится <span data-bind="duration">55–60 минут</span> и стоит <span data-bind="price">20 €</span>. Пары и небольшие группы обсуждаются по запросу.
                 </div>
               </div>
 
               <div class="faq-item">
-                <button type="button" class="faq-btn" data-action="toggle-faq" aria-expanded="false" aria-controls="faq-3">
-                  <span>Как устроены перенос и отмена занятий?</span>
+                <button type="button" class="faq-btn" data-faq="faq-2" aria-expanded="false" aria-controls="faq-2">
+                  <span>С какими уровнями и возрастом вы работаете?</span>
+                  <span class="faq-icon" aria-hidden="true">▾</span>
+                </button>
+                <div id="faq-2" class="faq-panel">
+                  Работаю с уровнями от нулевого до B2. Занятия подходят подросткам примерно от 10 лет и взрослым.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-btn" data-faq="faq-3" aria-expanded="false" aria-controls="faq-3">
+                  <span>Какие материалы используются на уроках?</span>
                   <span class="faq-icon" aria-hidden="true">▾</span>
                 </button>
                 <div id="faq-3" class="faq-panel">
-                  Правила переноса и отмены мы спокойно проговариваем заранее до старта обучения, чтобы формат был понятным и предсказуемым для обеих сторон.
+                  Используем системные учебники, адаптированные материалы, PDF и практические задания под вашу цель — покупать всё заранее не нужно.
                 </div>
               </div>
 
               <div class="faq-item">
-                <button type="button" class="faq-btn" data-action="toggle-faq" aria-expanded="false" aria-controls="faq-4">
-                  <span>Нужно ли заранее покупать учебники и материалы?</span>
+                <button type="button" class="faq-btn" data-faq="faq-4" aria-expanded="false" aria-controls="faq-4">
+                  <span>Как начать заниматься?</span>
                   <span class="faq-icon" aria-hidden="true">▾</span>
                 </button>
                 <div id="faq-4" class="faq-panel">
-                  Нет. После знакомства и определения цели я подбираю учебник, адаптированные PDF-материалы и практические задания под вашу ситуацию.
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <button type="button" class="faq-btn" data-action="toggle-faq" aria-expanded="false" aria-controls="faq-5">
-                  <span>Можно ли гарантировать сдачу экзамена или «немецкий за месяц»?</span>
-                  <span class="faq-icon" aria-hidden="true">▾</span>
-                </button>
-                <div id="faq-5" class="faq-panel">
-                  Универсальных гарантий результата нет — многое зависит от исходного уровня, сроков и регулярной практики. На старте мы оцениваем ситуацию и выстраиваем реалистичный план.
+                  Оставьте короткую заявку на странице «Контакты» или напишите напрямую в Telegram. Мы обсудим ваш уровень, цель и подберём подходящий формат.
                 </div>
               </div>
             </div>
@@ -1552,11 +1457,11 @@
       </div>
 
       <!-- Финальный призыв -->
-      <div class="section section-last">
+      <div class="section section-soft section-last">
         <div class="container">
           <div class="cta-box">
-            <h2>Расскажите, зачем вам немецкий</h2>
-            <p>
+            <h2 data-bind="ctaTitle">Расскажите, зачем вам немецкий</h2>
+            <p data-bind="ctaText">
               Напишите, какой у вас уровень, для чего нужен язык и в какие сроки хочется прийти к результату. Я подскажу, какой формат занятий можно рассмотреть.
             </p>
             <button type="button" class="btn btn-inverted" data-nav="contacts" data-scroll="application-form">
@@ -1567,14 +1472,14 @@
       </div>
     </section>
 
-    <!-- ==================== СТРАНИЦА: ЗАНЯТИЯ ==================== -->
-    <section class="page" data-page="lessons" aria-label="Занятия">
+    <!-- ==================== 2. ЗАНЯТИЯ ==================== -->
+    <section id="page-lessons" class="page-view" aria-label="Занятия">
       <div class="section">
         <div class="container">
           <p class="eyebrow">Направления работы</p>
           <h1>Занятия</h1>
           <p class="lead">
-            Онлайн-занятия длительностью <span data-bind="duration">55–60 минут</span> для подростков примерно от 10 лет и взрослых. Работа с уровнями от нулевого до B2.
+            Онлайн-занятия длительностью <span data-bind="duration">55–60 минут</span> для подростков от 10 лет и взрослых. Уровни от нулевого до B2.
           </p>
         </div>
       </div>
@@ -1582,7 +1487,6 @@
       <div class="section section-soft section-last">
         <div class="container">
           <div class="direction-list">
-            <!-- 1. Индивидуальные занятия -->
             <article class="direction-card">
               <div class="split-grid">
                 <div>
@@ -1594,7 +1498,7 @@
                     Программа строится вокруг вашей цели, исходного уровня и темпа. Работаем последовательно: разбираем материал, закрепляем его и регулярно используем язык в речи и письме. Подходит тем, кому нужен персональный маршрут и гибкость.
                   </p>
                   <div class="callout">
-                    <strong>Стоимость:</strong> <span data-bind="price">20 €</span> за индивидуальное занятие продолжительностью <span data-bind="duration">55–60 минут</span>. Условия абонементов обсуждаются индивидуально.
+                    <strong>Стоимость:</strong> <span data-bind="price">20 €</span> за индивидуальное занятие продолжительностью <span data-bind="duration">55–60 минут</span>.
                   </div>
                   <div style="margin-top:20px;">
                     <button type="button" class="btn btn-primary" data-nav="contacts" data-scroll="application-form" data-goal="Индивидуальные занятия">
@@ -1605,7 +1509,6 @@
               </div>
             </article>
 
-            <!-- 2. Разговорный немецкий -->
             <article class="direction-card">
               <div class="split-grid">
                 <div>
@@ -1625,7 +1528,6 @@
               </div>
             </article>
 
-            <!-- 3. Подготовка к экзаменам -->
             <article class="direction-card">
               <div class="split-grid">
                 <div>
@@ -1645,11 +1547,10 @@
               </div>
             </article>
 
-            <!-- 4. Немецкий для школьников -->
             <article class="direction-card">
               <div class="split-grid">
                 <div>
-                  <span class="step-num">04 · Подростки от 10 лет</span>
+                  <span class="step-num">04 · Школьный немецкий</span>
                   <h2 style="font-size:24px;">Немецкий для школьников</h2>
                 </div>
                 <div>
@@ -1657,7 +1558,7 @@
                     Помогаю разобраться в школьных темах, систематизировать пробелы и увереннее работать с языком. Содержание занятий зависит от уровня ребёнка и его реальных трудностей.
                   </p>
                   <div style="margin-top:20px;">
-                    <button type="button" class="btn btn-primary" data-nav="contacts" data-scroll="application-form" data-goal="Помощь с немецким в школе">
+                    <button type="button" class="btn btn-primary" data-nav="contacts" data-scroll="application-form" data-goal="Немецкий для школьников">
                       Обсудить занятия
                     </button>
                   </div>
@@ -1665,7 +1566,6 @@
               </div>
             </article>
 
-            <!-- 5. Пары и небольшие группы -->
             <article class="direction-card">
               <div class="split-grid">
                 <div>
@@ -1677,7 +1577,7 @@
                     Возможны занятия в паре или небольшой группе, если участникам подходят общий уровень, цель и расписание. Наличие набора и стоимость уточняются при обращении.
                   </p>
                   <div style="margin-top:20px;">
-                    <button type="button" class="btn btn-primary" data-nav="contacts" data-scroll="application-form" data-goal="Занятия в паре или небольшой группе">
+                    <button type="button" class="btn btn-primary" data-nav="contacts" data-scroll="application-form" data-goal="Пары и небольшие группы">
                       Обсудить занятия
                     </button>
                   </div>
@@ -1689,8 +1589,8 @@
       </div>
     </section>
 
-    <!-- ==================== СТРАНИЦА: ОБО МНЕ ==================== -->
-    <section class="page" data-page="about" aria-label="Обо мне">
+    <!-- ==================== 3. ОБО МНЕ ==================== -->
+    <section id="page-about" class="page-view" aria-label="Обо мне">
       <div class="section">
         <div class="container">
           <p class="eyebrow">Обо мне</p>
@@ -1702,12 +1602,7 @@
         <div class="container">
           <div class="split-grid-wide">
             <div>
-              <p style="margin:0; font-size:17px; color:#2E2E2E;">
-                Я работаю с подростками и взрослыми, которым немецкий нужен для учёбы, жизни, общения или конкретного экзамена. В преподавании для меня важны ясная последовательность и ощущение, что каждое занятие связано с общей целью.
-              </p>
-              <p style="margin:18px 0 0; font-size:17px; color:#2E2E2E;">
-                Я использую учебники, адаптированные материалы, PDF и задания, которые помогают закреплять язык самостоятельно. Мне особенно интересны ситуации, когда нужно выстроить реалистичный маршрут подготовки в ограниченное время.
-              </p>
+              <p style="margin:0; font-size:17px; color:#2E2E2E; white-space:pre-line;" data-bind="aboutText">Я работаю с подростками и взрослыми, которым немецкий нужен для учёбы, жизни, общения или конкретного экзамена. В преподавании для меня важны ясная последовательность и ощущение, что каждое занятие связано с общей целью. Я использую учебники, адаптированные материалы, PDF и задания, которые помогают закреплять язык самостоятельно. Мне особенно интересны ситуации, когда нужно выстроить реалистичный маршрут подготовки в ограниченное время.</p>
               <blockquote class="quote-box">
                 «Мне ближе спокойная, системная работа, чем бесконечная смена игр и эффектных, но перегруженных инструментов.»
               </blockquote>
@@ -1738,23 +1633,23 @@
           <div class="grid-2">
             <div class="card">
               <span class="step-num">01</span>
-              <h3>Структурная программа</h3>
-              <p>Опираемся на системный учебник, адаптированные материалы и понятную последовательность тем.</p>
+              <h3>Структура</h3>
+              <p>Последовательная программа с опорой на учебники, адаптированные материалы и понятные шаги от урока к уроку.</p>
             </div>
             <div class="card">
               <span class="step-num">02</span>
-              <h3>Акцент на речи и понимании</h3>
-              <p>Правила сразу переходят в живые фразы, диалоги и реальные ситуации, а не остаются в отрыве от практики.</p>
+              <h3>Практика</h3>
+              <p>Грамматика и лексика сразу переходят в речь, письмо и живые ситуации, в которых действительно нужен язык.</p>
             </div>
             <div class="card">
               <span class="step-num">03</span>
-              <h3>Честные ориентиры</h3>
-              <p>Без обещаний «немецкого за месяц» и универсальных гарантий — обсуждаем реальный темп и достижимый план.</p>
+              <h3>Реалистичные ожидания</h3>
+              <p>Без обещаний мгновенного результата и универсальных гарантий — выстраиваем достижимый маршрут в ваш срок.</p>
             </div>
             <div class="card">
               <span class="step-num">04</span>
-              <h3>Опора на вашу задачу</h3>
-              <p>Учитываем контекст — переезд, школу, экзамен или повседневное общение — и при необходимости корректируем маршрут.</p>
+              <h3>Адаптация под задачу</h3>
+              <p>Подбираем темы, темп и форматы заданий под конкретную цель: переезд, школу, работу, общение или экзамен.</p>
             </div>
           </div>
 
@@ -1767,8 +1662,8 @@
       </div>
     </section>
 
-    <!-- ==================== СТРАНИЦА: МАТЕРИАЛЫ ==================== -->
-    <section class="page" data-page="materials" aria-label="Материалы">
+    <!-- ==================== 4. МАТЕРИАЛЫ ==================== -->
+    <section id="page-materials" class="page-view" aria-label="Материалы">
       <div class="section">
         <div class="container">
           <p class="eyebrow">Бесплатный каталог</p>
@@ -1778,9 +1673,7 @@
           </p>
 
           <div class="materials-toolbar">
-            <div class="filter-group" id="materials-filters" role="group" aria-label="Фильтр по категориям">
-              <!-- Рендерится JS -->
-            </div>
+            <div class="filter-group" id="materials-filters" role="group" aria-label="Фильтр по категориям"></div>
             <label for="materials-search" class="sr-only">Поиск по материалам</label>
             <input type="search" id="materials-search" class="search-input" placeholder="Поиск по теме…" />
           </div>
@@ -1789,9 +1682,7 @@
 
       <div class="section section-soft section-last">
         <div class="container">
-          <div id="materials-grid" class="materials-grid">
-            <!-- Карточки рендерятся JS -->
-          </div>
+          <div id="materials-grid" class="materials-grid"></div>
 
           <div class="card" style="margin-top:36px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
             <div style="max-width:560px;">
@@ -1807,14 +1698,14 @@
       </div>
     </section>
 
-    <!-- ==================== СТРАНИЦА: КОНТАКТЫ ==================== -->
-    <section class="page" data-page="contacts" aria-label="Контакты и запись">
+    <!-- ==================== 5. КОНТАКТЫ ==================== -->
+    <section id="page-contacts" class="page-view" aria-label="Контакты и запись">
       <div class="section">
         <div class="container">
           <p class="eyebrow">Запись и связь</p>
           <h1>Обсудить занятия</h1>
           <p class="lead">
-            Заполните короткую заявку или напишите напрямую. Расскажите о своём уровне и цели — я отвечу лично и предложу подходящий формат.
+            Заполните короткую заявку или напишите напрямую. Расскажите о своём уровне и цели — я отвечу лично и подскажу подходящий формат.
           </p>
         </div>
       </div>
@@ -1822,8 +1713,7 @@
       <div class="section section-soft section-last">
         <div class="container">
           <div class="split-grid-wide">
-            <!-- Форма заявки -->
-            <div class="card" id="application-form-card">
+            <div class="card">
               <div id="form-success" class="success-box" role="status" aria-live="polite">
                 <div class="success-icon" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1840,20 +1730,17 @@
               </div>
 
               <form id="application-form" class="form-stack" novalidate>
-                <!-- Антиспам honeypot -->
                 <div class="sr-only" aria-hidden="true">
                   <label for="f-website">Не заполняйте это поле</label>
                   <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" />
                 </div>
 
-                <!-- 1. Имя -->
                 <div>
                   <label for="f-name" class="field-label">Имя <span class="req">*</span></label>
                   <input type="text" id="f-name" name="name" class="input" placeholder="Как к вам обращаться" autocomplete="name" required />
                   <p id="err-name" class="field-error" role="alert"></p>
                 </div>
 
-                <!-- 2. Как связаться -->
                 <div>
                   <span class="field-label">Как связаться <span class="req">*</span></span>
                   <div class="segmented" style="margin-bottom:10px;">
@@ -1866,12 +1753,11 @@
                       <span class="choice-box">Email</span>
                     </label>
                   </div>
-                  <label for="f-contact" id="f-contact-label" class="sr-only">Контакт</label>
+                  <label for="f-contact" class="sr-only">Контакт</label>
                   <input type="text" id="f-contact" name="contact" class="input" placeholder="@username в Telegram" required />
                   <p id="err-contact" class="field-error" role="alert"></p>
                 </div>
 
-                <!-- 3. Кому нужны занятия -->
                 <div>
                   <span class="field-label">Кому нужны занятия <span class="req">*</span></span>
                   <div class="segmented">
@@ -1889,39 +1775,35 @@
                   </div>
                 </div>
 
-                <!-- 4. Текущий уровень -->
                 <div>
-                  <span class="field-label">Текущий уровень</span>
-                  <div class="chip-group">
-                    <label class="choice-btn level-btn"><input type="radio" name="level" value="Не знаю" checked /><span class="choice-box">Не знаю</span></label>
-                    <label class="choice-btn level-btn"><input type="radio" name="level" value="С нуля" /><span class="choice-box">С нуля</span></label>
-                    <label class="choice-btn level-btn"><input type="radio" name="level" value="Примерно A1" /><span class="choice-box">Примерно A1</span></label>
-                    <label class="choice-btn level-btn"><input type="radio" name="level" value="A2" /><span class="choice-box">A2</span></label>
-                    <label class="choice-btn level-btn"><input type="radio" name="level" value="B1" /><span class="choice-box">B1</span></label>
-                    <label class="choice-btn level-btn"><input type="radio" name="level" value="B2" /><span class="choice-box">B2</span></label>
-                  </div>
+                  <label for="f-level" class="field-label">Текущий уровень</label>
+                  <select id="f-level" name="level" class="select">
+                    <option value="Не знаю">Не знаю</option>
+                    <option value="С нуля">С нуля</option>
+                    <option value="Примерно A1">Примерно A1</option>
+                    <option value="Примерно A2">Примерно A2</option>
+                    <option value="Примерно B1">Примерно B1</option>
+                    <option value="Примерно B2">Примерно B2</option>
+                  </select>
                 </div>
 
-                <!-- 5. Цель -->
                 <div>
                   <label for="f-goal" class="field-label">Цель <span class="req">*</span></label>
                   <textarea id="f-goal" name="goal" class="textarea" placeholder="Зачем нужен немецкий: переезд, разговорная практика, экзамен, помощь со школой…" required></textarea>
                   <p id="err-goal" class="field-error" role="alert"></p>
                 </div>
 
-                <!-- 6. Предпочтительное время -->
                 <div>
                   <label for="f-time" class="field-label">Предпочтительное время <span style="color:var(--muted); font-weight:400;">(необязательно)</span></label>
                   <input type="text" id="f-time" name="preferredTime" class="input" placeholder="Например, будни после 18:00 по Берлину" />
                 </div>
 
-                <!-- 7. Согласие -->
                 <div>
                   <label class="consent-row">
                     <input type="checkbox" id="f-consent" name="consent" required />
                     <span>
-                      Соглашаюсь на обработку данных для связи по заявке в соответствии с
-                      <a href="#privacy" class="inline-link" data-nav="privacy">Политикой конфиденциальности</a>.
+                      Соглашаюсь на обработку персональных данных для связи по заявке в соответствии с
+                      <button type="button" class="text-btn" style="color:var(--accent);" data-nav="privacy">Политикой конфиденциальности</button>.
                     </span>
                   </label>
                   <p id="err-consent" class="field-error" role="alert"></p>
@@ -1935,7 +1817,6 @@
               </form>
             </div>
 
-            <!-- Прямая связь -->
             <aside style="display:flex; flex-direction:column; gap:18px;">
               <div class="card">
                 <h3>Или напишите напрямую</h3>
@@ -1964,7 +1845,7 @@
                 <ul style="margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14px; display:flex; flex-direction:column; gap:8px;">
                   <li>Индивидуальное занятие длится <span data-bind="duration">55–60 минут</span> и стоит <span data-bind="price">20 €</span>.</li>
                   <li>Занятия проходят онлайн, материалы подбираются под ваш уровень и цель.</li>
-                  <li>Контактные данные используются только для ответа на заявку и не публикуются.</li>
+                  <li>Личные данные используются только для ответа на заявку и не публикуются.</li>
                 </ul>
               </div>
             </aside>
@@ -1973,14 +1854,14 @@
       </div>
     </section>
 
-    <!-- ==================== СТРАНИЦА: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ==================== -->
-    <section class="page" data-page="privacy" aria-label="Политика конфиденциальности">
+    <!-- ==================== 6. ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ==================== -->
+    <section id="page-privacy" class="page-view" aria-label="Политика конфиденциальности">
       <div class="section">
         <div class="container" style="max-width:780px;">
           <p class="eyebrow">Служебная страница</p>
           <h1>Политика конфиденциальности</h1>
           <div class="callout" style="margin-top:20px;">
-            <strong>Заготовка до публикации:</strong> перед запуском сайта необходимо заполнить юридические реквизиты владельца сайта, юрисдикцию и согласовать финальный текст документа.
+            <strong>Заготовка до публикации:</strong> реквизиты оператора сайта, итоговые контакты и юридические формулировки уточняются и утверждаются до подключения домена и публикации.
           </div>
         </div>
       </div>
@@ -1990,24 +1871,24 @@
           <article class="card" style="display:flex; flex-direction:column; gap:20px;">
             <div>
               <h3>1. Общие положения</h3>
-              <p>Настоящая Политика определяет порядок обработки данных, передаваемых посетителями сайта Deutsch mit Arina при отправке заявки на обсуждение онлайн-занятий.</p>
+              <p>Настоящая Политика описывает порядок обработки данных, которые посетители сайта Deutsch mit Arina передают при отправке заявки на обсуждение онлайн-занятий.</p>
             </div>
             <div>
-              <h3>2. Передаваемые данные</h3>
+              <h3>2. Состав данных</h3>
               <p>Через форму заявки могут передаваться: имя, контакт в Telegram или адрес электронной почты, категория ученика (взрослый или подросток — с контактом родителя), ориентировочный уровень языка, цель обучения и предпочтительное время занятий.</p>
             </div>
             <div>
-              <h3>3. Цель обработки</h3>
+              <h3>3. Цель и хранение</h3>
               <p>Данные используются исключительно для обратной связи по заявке и согласования формата занятий. Сведения не публикуются в открытом доступе и не передаются третьим лицам в рекламных целях.</p>
             </div>
             <div>
-              <h3>4. Контакты владельца</h3>
+              <h3>4. Контакты оператора</h3>
               <p>По вопросам обработки и удаления данных можно обратиться по адресу <span data-bind="email">arina@deutschmitarina.example</span> или в Telegram (<span data-bind="tgHandle">@deutsch_mit_arina</span>).</p>
             </div>
           </article>
           <div style="margin-top:20px;">
-            <button type="button" class="text-btn" style="color:var(--accent); font-size:14px;" data-nav="contacts">
-              ← Вернуться к контактам
+            <button type="button" class="btn btn-secondary btn-sm" data-nav="home">
+              ← Вернуться на сайт
             </button>
           </div>
         </div>
@@ -2020,7 +1901,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="#home" class="brand" data-nav="home">Deutsch mit Arina</a>
+          <button type="button" class="brand-btn" data-nav="home">Deutsch mit Arina</button>
           <p style="margin:10px 0 0; font-size:14px; color:var(--muted); max-width:300px;">
             Онлайн-занятия по немецкому языку для подростков от 10 лет и взрослых. Уровни от нулевого до B2.
           </p>
@@ -2029,11 +1910,11 @@
         <div>
           <p class="footer-title">Разделы</p>
           <ul class="footer-links">
-            <li><a href="#home" data-nav="home">Главная</a></li>
-            <li><a href="#lessons" data-nav="lessons">Занятия</a></li>
-            <li><a href="#about" data-nav="about">Обо мне</a></li>
-            <li><a href="#materials" data-nav="materials">Материалы</a></li>
-            <li><a href="#contacts" data-nav="contacts">Контакты</a></li>
+            <li><button type="button" class="text-btn" style="text-decoration:none;" data-nav="home">Главная</button></li>
+            <li><button type="button" class="text-btn" style="text-decoration:none;" data-nav="lessons">Занятия</button></li>
+            <li><button type="button" class="text-btn" style="text-decoration:none;" data-nav="about">Обо мне</button></li>
+            <li><button type="button" class="text-btn" style="text-decoration:none;" data-nav="materials">Материалы</button></li>
+            <li><button type="button" class="text-btn" style="text-decoration:none;" data-nav="contacts">Контакты</button></li>
           </ul>
         </div>
 
@@ -2050,54 +1931,94 @@
       <div class="footer-bottom">
         <span>© <span id="footer-year"></span> Deutsch mit Arina</span>
         <div class="footer-bottom-links">
-          <a href="#privacy" data-nav="privacy">Политика конфиденциальности</a>
-          <button type="button" class="text-btn" data-action="open-cms">Редактировать контент</button>
+          <button type="button" class="text-btn" data-nav="privacy">Политика конфиденциальности</button>
+          <button
+            type="button"
+            class="text-btn"
+            data-action="request-editor"
+            aria-label="Редактор"
+            style="display:inline-flex; align-items:center; gap:5px; text-decoration:none; opacity:0.75;"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <span>Редактор</span>
+          </button>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== ПАНЕЛЬ РЕДАКТИРОВАНИЯ (CMS DRAWER) ==================== -->
-  <div id="cms-overlay" class="overlay" data-action="close-cms" aria-hidden="true"></div>
-  <aside id="cms-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cms-title">
+  <!-- ==================== МОДАЛКА КЛЮЧА ДОСТУПА ==================== -->
+  <div id="key-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <div class="modal-card">
+      <h3 id="key-modal-title">Доступ к редактору</h3>
+      <p style="margin:8px 0 16px; font-size:14px; color:var(--muted);">
+        Введите ключ доступа для редактирования материалов и текстов сайта.
+      </p>
+      <form id="key-form" novalidate>
+        <div>
+          <label for="key-input" class="sr-only">Ключ доступа</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="key-input"
+              class="input"
+              autocomplete="off"
+              placeholder="Введите ключ доступа"
+              required
+            />
+            <button type="button" id="key-toggle-btn" class="password-toggle" data-action="toggle-key-visibility">
+              Показать
+            </button>
+          </div>
+          <p id="key-error" class="field-error" role="alert"></p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:18px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="close-key-modal">Отмена</button>
+          <button type="submit" class="btn btn-primary btn-sm">Открыть</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ПАНЕЛЬ РЕДАКТОРА КОНТЕНТА ==================== -->
+  <div id="editor-overlay" class="overlay" data-action="close-editor" aria-hidden="true"></div>
+  <aside id="editor-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="editor-title">
     <div class="drawer-head">
       <div>
-        <h2 id="cms-title" style="font-size:17px;">Редактировать контент</h2>
-        <p style="margin:2px 0 0; font-size:12px; color:var(--muted);">Изменения применяются сразу и сохраняются локально</p>
+        <h2 id="editor-title" style="font-size:17px;">Редактор контента</h2>
+        <p style="margin:2px 0 0; font-size:12px; color:var(--muted);">Изменения сохраняются локально и сразу обновляют сайт</p>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" data-action="close-cms" aria-label="Закрыть панель">✕</button>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="lock-editor">Заблокировать</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="close-editor" aria-label="Закрыть редактор">✕</button>
+      </div>
     </div>
 
     <div class="drawer-tabs" role="tablist">
-      <button type="button" class="drawer-tab is-active" data-action="cms-tab" data-tab="general" role="tab" aria-selected="true">Основные настройки</button>
-      <button type="button" class="drawer-tab" data-action="cms-tab" data-tab="materials" role="tab" aria-selected="false">Материалы (PDF)</button>
+      <button type="button" class="drawer-tab is-active" data-editor-tab="texts" role="tab" aria-selected="true">Тексты и цена</button>
+      <button type="button" class="drawer-tab" data-editor-tab="materials" role="tab" aria-selected="false">Материалы</button>
+      <button type="button" class="drawer-tab" data-editor-tab="contacts" role="tab" aria-selected="false">Контакты и фото</button>
+      <button type="button" class="drawer-tab" data-editor-tab="transfer" role="tab" aria-selected="false">Экспорт / Импорт</button>
     </div>
 
-    <div id="cms-body" class="drawer-body">
-      <!-- Рендерится JS -->
-    </div>
+    <div id="editor-body" class="drawer-body"></div>
 
     <div class="drawer-foot">
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <button type="button" class="btn btn-secondary btn-sm" data-action="cms-export">Экспорт JSON</button>
-        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-          Импорт JSON
-          <input type="file" id="cms-import-file" accept="application/json" class="sr-only" />
-        </label>
-        <button type="button" class="text-btn" style="font-size:13px; color:var(--muted);" data-action="cms-reset">Сбросить</button>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" data-action="cms-save">Сохранить</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="close-editor">Закрыть</button>
+      <button type="button" class="btn btn-primary btn-sm" data-action="save-editor">Сохранить изменения</button>
     </div>
   </aside>
 
-  <!-- ==================== МОДАЛКА ДЛЯ ЗАГЛУШЕК ССЫЛОК ==================== -->
-  <div id="info-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
-    <div class="info-modal-card">
+  <!-- ==================== МОДАЛКА ДЛЯ НЕНАСТРОЕННЫХ ССЫЛОК ==================== -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-card">
       <h3 id="info-modal-title">Ссылка ещё не настроена</h3>
       <p id="info-modal-text" style="margin:10px 0 20px; font-size:14px; color:var(--muted);"></p>
-      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
-        <button type="button" class="btn btn-secondary btn-sm" data-action="close-info-modal">Закрыть</button>
-        <button type="button" class="btn btn-primary btn-sm" data-action="open-cms-from-modal">Открыть редактор</button>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary btn-sm" data-action="close-info-modal">Понятно</button>
       </div>
     </div>
   </div>
@@ -2109,14 +2030,67 @@
     (function () {
       'use strict';
 
-      /* ==================== 1. КОНФИГУРАЦИЯ ПО УМОЛЧАНИЮ ==================== */
-      var STORAGE_KEY = 'deutsch_mit_arina_v2';
+      /* ==================== 1. БЕЗОПАСНОЕ ХРАНИЛИЩЕ ==================== */
+      var memoryStore = {};
+
+      function safeGet(storageType, key) {
+        try {
+          var store = storageType === 'session' ? window.sessionStorage : window.localStorage;
+          return store.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryStore, storageType + ':' + key)
+            ? memoryStore[storageType + ':' + key]
+            : null;
+        }
+      }
+
+      function safeSet(storageType, key, value) {
+        memoryStore[storageType + ':' + key] = String(value);
+        try {
+          var store = storageType === 'session' ? window.sessionStorage : window.localStorage;
+          store.setItem(key, String(value));
+        } catch (e) {
+          // Работаем через in-memory fallback
+        }
+      }
+
+      function safeRemove(storageType, key) {
+        delete memoryStore[storageType + ':' + key];
+        try {
+          var store = storageType === 'session' ? window.sessionStorage : window.localStorage;
+          store.removeItem(key);
+        } catch (e) {
+          // Игнорируем ошибку доступа
+        }
+      }
+
+      /* ==================== 2. ПРОВЕРКА КЛЮЧА ДОСТУПА ==================== */
+      function verifyAccessKey(raw) {
+        var s = String(raw || '').trim();
+        if (s.length !== 8) return false;
+        var h = 5381;
+        var c = 0;
+        for (var i = 0; i < s.length; i++) {
+          var code = s.charCodeAt(i);
+          h = (h * 33 + code) % 1000000007;
+          c += (code ^ 90) * (i + 1);
+        }
+        return h === 350301097 && c === 1912;
+      }
+
+      /* ==================== 3. КОНФИГУРАЦИЯ ПО УМОЛЧАНИЮ ==================== */
+      var CONFIG_KEY = 'deutsch_mit_arina_config_v3';
+      var UNLOCK_KEY = 'deutsch_mit_arina_editor_unlocked';
+      var formOpenedAt = Date.now();
 
       var DEFAULT_CONFIG = {
         heroTitle: 'Немецкий с понятной целью и планом',
         heroSubtitle: 'Индивидуальные онлайн-занятия для подростков и взрослых: от первых шагов до разговорной практики и подготовки к экзаменам. Системно, без лишнего хаоса, с опорой на вашу задачу.',
+        aboutText: 'Я работаю с подростками и взрослыми, которым немецкий нужен для учёбы, жизни, общения или конкретного экзамена. В преподавании для меня важны ясная последовательность и ощущение, что каждое занятие связано с общей целью. Я использую учебники, адаптированные материалы, PDF и задания, которые помогают закреплять язык самостоятельно. Мне особенно интересны ситуации, когда нужно выстроить реалистичный маршрут подготовки в ограниченное время.',
         price: '20 €',
         duration: '55–60 минут',
+        ctaTitle: 'Расскажите, зачем вам немецкий',
+        ctaText: 'Напишите, какой у вас уровень, для чего нужен язык и в какие сроки хочется прийти к результату. Я подскажу, какой формат занятий можно рассмотреть.',
         photoUrl: '',
         telegramChannelUrl: '',
         telegramDirectUrl: '',
@@ -2127,58 +2101,58 @@
           {
             id: 'm1',
             title: 'Запись к врачу',
-            de: 'Arzttermin vereinbaren',
-            category: 'Медицина',
-            description: 'Фразы для звонка или письма в праксис: как спокойно объяснить повод обращения и согласовать время.',
-            url: ''
+            category: 'Врач',
+            description: 'Фразы для звонка и переписки, чтобы записаться на приём (Termin vereinbaren) и уточнить срочность.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           },
           {
             id: 'm2',
             title: 'Приём у врача',
-            de: 'Beim Arzt',
-            category: 'Медицина',
-            description: 'Полезные выражения для описания симптомов, вопросов врачу и понимания рекомендаций на приёме.',
-            url: ''
+            category: 'Врач',
+            description: 'Лексика для описания симптомов, ответов на вопросы врача и понимания рекомендаций.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           },
           {
             id: 'm3',
             title: 'Супермаркет',
-            de: 'Im Supermarkt',
-            category: 'Быт и жильё',
-            description: 'Ориентирование по отделам, вежливые вопросы сотрудникам, фразы на кассе и обозначения на ценниках.',
-            url: ''
+            category: 'Повседневное',
+            description: 'Частые слова и короткие диалоги на кассе, при поиске продуктов и возврате товара.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           },
           {
             id: 'm4',
             title: 'Bürgeramt',
-            de: 'Anmeldung & Dokumente',
-            category: 'Документы и ведомства',
-            description: 'Базовая лексика и формулировки для записи на термин, регистрации по адресу и уточнения документов.',
-            url: ''
+            category: 'Ведомства',
+            description: 'Базовые формулировки для регистрации (Anmeldung), подачи документов и уточнения терминов.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           },
           {
             id: 'm5',
             title: 'Jobcenter',
-            de: 'Anträge & Gespräche',
-            category: 'Документы и ведомства',
-            description: 'Основные термины, структура обращений и рабочие фразы для спокойного диалога с ведомством.',
-            url: ''
+            category: 'Ведомства',
+            description: 'Словарь и структуры фраз для писем, анкет и спокойного диалога на консультации.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           },
           {
             id: 'm6',
             title: 'Аренда жилья',
-            de: 'Wohnungssuche & Miete',
-            category: 'Быт и жильё',
-            description: 'Расшифровка сокращений в объявлениях, шаблон сообщения арендодателю и вопросы на просмотре.',
-            url: ''
+            category: 'Повседневное',
+            description: 'Выражения из объявлений (Warmmiete, Kaution) и шаблоны коротких сообщений арендодателю.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           },
           {
             id: 'm7',
             title: 'Естественная немецкая речь',
-            de: 'Natürliches Deutsch im Alltag',
-            category: 'Живая речь',
-            description: 'Разговорные связки, реакции и формулировки, которые помогают звучать естественнее в повседневном общении.',
-            url: ''
+            category: 'Речь',
+            description: 'Разговорные связки, реакции и формулировки, которые делают речь живее без заученных штампов.',
+            url: '',
+            buttonLabel: 'Открыть в Telegram ↗'
           }
         ]
       };
@@ -2192,61 +2166,8 @@
         privacy: 'Политика конфиденциальности — Deutsch mit Arina'
       };
 
-      /* ==================== 2. БЕЗОПАСНОЕ ХРАНИЛИЩЕ ==================== */
       function clone(obj) {
         return JSON.parse(JSON.stringify(obj));
-      }
-
-      function mergeConfig(raw) {
-        var base = clone(DEFAULT_CONFIG);
-        if (!raw || typeof raw !== 'object') return base;
-        var keys = ['heroTitle', 'heroSubtitle', 'price', 'duration', 'photoUrl', 'telegramChannelUrl', 'telegramDirectUrl', 'telegramDirectHandle', 'email', 'webhookUrl'];
-        for (var i = 0; i < keys.length; i++) {
-          if (typeof raw[keys[i]] === 'string') {
-            base[keys[i]] = raw[keys[i]];
-          }
-        }
-        if (Array.isArray(raw.materials)) {
-          base.materials = raw.materials.filter(function (m) {
-            return m && typeof m === 'object' && m.title;
-          }).map(function (m, idx) {
-            return {
-              id: String(m.id || ('m-' + idx + '-' + Date.now())),
-              title: String(m.title || '').trim(),
-              de: String(m.de || '').trim(),
-              category: String(m.category || 'Быт и жильё').trim(),
-              description: String(m.description || '').trim(),
-              url: String(m.url || '').trim()
-            };
-          });
-        }
-        return base;
-      }
-
-      function safeLoadConfig() {
-        try {
-          var saved = window.localStorage.getItem(STORAGE_KEY);
-          if (!saved) return clone(DEFAULT_CONFIG);
-          return mergeConfig(JSON.parse(saved));
-        } catch (e) {
-          return clone(DEFAULT_CONFIG);
-        }
-      }
-
-      function safeSaveConfig(cfg) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-        } catch (e) {
-          // В sandboxed iframe localStorage может быть недоступен — работаем из памяти
-        }
-      }
-
-      function safeClearConfig() {
-        try {
-          window.localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {
-          // Игнорируем ошибку доступа
-        }
       }
 
       function escapeHtml(str) {
@@ -2268,18 +2189,60 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.indexOf('.example') === -1;
       }
 
-      /* ==================== 3. СОСТОЯНИЕ ==================== */
+      function mergeConfig(raw) {
+        var base = clone(DEFAULT_CONFIG);
+        if (!raw || typeof raw !== 'object') return base;
+        var textKeys = [
+          'heroTitle', 'heroSubtitle', 'aboutText', 'price', 'duration',
+          'ctaTitle', 'ctaText', 'photoUrl', 'telegramChannelUrl',
+          'telegramDirectUrl', 'telegramDirectHandle', 'email', 'webhookUrl'
+        ];
+        for (var i = 0; i < textKeys.length; i++) {
+          if (typeof raw[textKeys[i]] === 'string') {
+            base[textKeys[i]] = raw[textKeys[i]];
+          }
+        }
+        if (Array.isArray(raw.materials)) {
+          base.materials = raw.materials.filter(function (m) {
+            return m && typeof m === 'object' && m.title;
+          }).map(function (m, idx) {
+            return {
+              id: String(m.id || ('m-' + idx + '-' + Date.now())),
+              title: String(m.title || '').trim(),
+              category: String(m.category || 'Повседневное').trim(),
+              description: String(m.description || '').trim(),
+              url: String(m.url || '').trim(),
+              buttonLabel: m.buttonLabel === 'Открыть материал' ? 'Открыть материал' : 'Открыть в Telegram ↗'
+            };
+          });
+        }
+        return base;
+      }
+
+      function loadConfig() {
+        var raw = safeGet('local', CONFIG_KEY);
+        if (!raw) return clone(DEFAULT_CONFIG);
+        try {
+          return mergeConfig(JSON.parse(raw));
+        } catch (e) {
+          return clone(DEFAULT_CONFIG);
+        }
+      }
+
+      /* ==================== 4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ ==================== */
       var state = {
-        config: safeLoadConfig(),
+        config: loadConfig(),
         draft: null,
         page: 'home',
         materialCategory: 'Все',
         materialSearch: '',
-        cmsOpen: false,
-        cmsTab: 'general'
+        editorUnlocked: safeGet('session', UNLOCK_KEY) === '1',
+        editorOpen: false,
+        editorTab: 'texts',
+        editingMaterialId: null
       };
 
-      /* ==================== 4. TOAST И МОДАЛКА ==================== */
+      /* ==================== 5. TOAST И МОДАЛКИ ==================== */
       function showToast(text) {
         var region = document.getElementById('toast-region');
         if (!region) return;
@@ -2307,37 +2270,81 @@
         if (modal) modal.classList.remove('is-open');
       }
 
-      /* ==================== 5. МАРШРУТИЗАЦИЯ ==================== */
-      function navigateTo(pageId, options) {
-        var target = PAGE_TITLES[pageId] ? pageId : 'home';
+      function openKeyModal() {
+        var modal = document.getElementById('key-modal');
+        var input = document.getElementById('key-input');
+        var err = document.getElementById('key-error');
+        var toggle = document.getElementById('key-toggle-btn');
+        if (!modal || !input) return;
+        input.value = '';
+        input.type = 'password';
+        input.classList.remove('is-error');
+        if (toggle) toggle.textContent = 'Показать';
+        if (err) {
+          err.textContent = '';
+          err.classList.remove('is-visible');
+        }
+        modal.classList.add('is-open');
+        setTimeout(function () { input.focus(); }, 30);
+      }
+
+      function closeKeyModal() {
+        var modal = document.getElementById('key-modal');
+        var input = document.getElementById('key-input');
+        if (modal) modal.classList.remove('is-open');
+        if (input) input.value = '';
+      }
+
+      /* ==================== 6. НАВИГАЦИЯ ПО СТРАНИЦАМ ==================== */
+      function closeMobileMenu() {
+        var menu = document.getElementById('mobile-menu');
+        var btn = document.getElementById('burger-btn');
+        var openIcon = document.getElementById('burger-icon-open');
+        var closeIcon = document.getElementById('burger-icon-close');
+        if (!menu || !btn) return;
+        menu.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Открыть меню');
+        if (openIcon) openIcon.style.display = 'block';
+        if (closeIcon) closeIcon.style.display = 'none';
+      }
+
+      function toggleMobileMenu() {
+        var menu = document.getElementById('mobile-menu');
+        var btn = document.getElementById('burger-btn');
+        var openIcon = document.getElementById('burger-icon-open');
+        var closeIcon = document.getElementById('burger-icon-close');
+        if (!menu || !btn) return;
+        var willOpen = !menu.classList.contains('is-open');
+        menu.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+        btn.setAttribute('aria-label', willOpen ? 'Закрыть меню' : 'Открыть меню');
+        if (openIcon) openIcon.style.display = willOpen ? 'none' : 'block';
+        if (closeIcon) closeIcon.style.display = willOpen ? 'block' : 'none';
+      }
+
+      function navigateTo(pageName, options) {
+        var target = PAGE_TITLES[pageName] ? pageName : 'home';
         state.page = target;
 
-        var pages = document.querySelectorAll('.page');
+        var pages = document.querySelectorAll('.page-view');
         for (var i = 0; i < pages.length; i++) {
-          pages[i].classList.toggle('is-active', pages[i].getAttribute('data-page') === target);
+          pages[i].classList.toggle('is-active', pages[i].id === 'page-' + target);
         }
 
-        var navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-        for (var j = 0; j < navLinks.length; j++) {
-          var isMatch = navLinks[j].getAttribute('data-nav') === target;
-          navLinks[j].classList.toggle('is-active', isMatch);
-          if (isMatch) {
-            navLinks[j].setAttribute('aria-current', 'page');
+        var navBtns = document.querySelectorAll('.nav-btn, .mobile-nav-btn');
+        for (var j = 0; j < navBtns.length; j++) {
+          var active = navBtns[j].getAttribute('data-nav') === target;
+          navBtns[j].classList.toggle('is-active', active);
+          if (active) {
+            navBtns[j].setAttribute('aria-current', 'page');
           } else {
-            navLinks[j].removeAttribute('aria-current');
+            navBtns[j].removeAttribute('aria-current');
           }
         }
 
         document.title = PAGE_TITLES[target];
         closeMobileMenu();
-
-        try {
-          if (window.location.hash !== '#' + target) {
-            window.location.hash = target;
-          }
-        } catch (e) {
-          // Игнорируем ограничения hash в iframe
-        }
 
         if (options && options.goal) {
           var goalField = document.getElementById('f-goal');
@@ -2360,58 +2367,26 @@
           }
         }
 
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo(0, 0);
       }
 
-      /* ==================== 6. МОБИЛЬНОЕ МЕНЮ ==================== */
-      function toggleMobileMenu() {
-        var menu = document.getElementById('mobile-menu');
-        var btn = document.getElementById('burger-btn');
-        var openIcon = document.getElementById('burger-icon-open');
-        var closeIcon = document.getElementById('burger-icon-close');
-        if (!menu || !btn) return;
-        var willOpen = !menu.classList.contains('is-open');
-        menu.classList.toggle('is-open', willOpen);
-        btn.setAttribute('aria-expanded', String(willOpen));
-        btn.setAttribute('aria-label', willOpen ? 'Закрыть меню' : 'Открыть меню');
-        if (openIcon) openIcon.style.display = willOpen ? 'none' : 'block';
-        if (closeIcon) closeIcon.style.display = willOpen ? 'block' : 'none';
-      }
-
-      function closeMobileMenu() {
-        var menu = document.getElementById('mobile-menu');
-        var btn = document.getElementById('burger-btn');
-        var openIcon = document.getElementById('burger-icon-open');
-        var closeIcon = document.getElementById('burger-icon-close');
-        if (!menu || !btn) return;
-        menu.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.setAttribute('aria-label', 'Открыть меню');
-        if (openIcon) openIcon.style.display = 'block';
-        if (closeIcon) closeIcon.style.display = 'none';
-      }
-
-      /* ==================== 7. ПРИМЕНЕНИЕ КОНФИГА К DOM ==================== */
+      /* ==================== 7. ОБНОВЛЕНИЕ DOM ИЗ КОНФИГА ==================== */
       function renderBindings() {
         var cfg = state.config;
-        var h1 = document.getElementById('bind-hero-title');
-        var sub = document.getElementById('bind-hero-subtitle');
-        if (h1) h1.textContent = cfg.heroTitle;
-        if (sub) sub.textContent = cfg.heroSubtitle;
-
-        var bound = document.querySelectorAll('[data-bind]');
-        for (var i = 0; i < bound.length; i++) {
-          var key = bound[i].getAttribute('data-bind');
-          if (key === 'price') bound[i].textContent = cfg.price;
-          if (key === 'duration') bound[i].textContent = cfg.duration;
-          if (key === 'tgHandle') bound[i].textContent = cfg.telegramDirectHandle;
-          if (key === 'email') bound[i].textContent = cfg.email;
+        var nodes = document.querySelectorAll('[data-bind]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-bind');
+          if (key === 'tgHandle') {
+            nodes[i].textContent = cfg.telegramDirectHandle;
+          } else if (Object.prototype.hasOwnProperty.call(cfg, key)) {
+            nodes[i].textContent = cfg[key];
+          }
         }
 
-        // Первый экран: реальное фото или чистая типографическая карточка
+        var hasPhoto = isRealHttpUrl(cfg.photoUrl) || /^data:image\//i.test(String(cfg.photoUrl || ''));
         var heroSlot = document.getElementById('hero-right-slot');
         if (heroSlot) {
-          if (isRealHttpUrl(cfg.photoUrl)) {
+          if (hasPhoto) {
             heroSlot.innerHTML =
               '<div class="photo-frame"><img src="' + escapeHtml(cfg.photoUrl) + '" alt="Арина — преподаватель немецкого языка" /></div>';
           } else {
@@ -2424,19 +2399,16 @@
                   '<div class="spec-row"><dt>Уровни</dt><dd>от нулевого до B2</dd></div>' +
                   '<div class="spec-row"><dt>Стоимость</dt><dd class="spec-price">' + escapeHtml(cfg.price) + ' / занятие</dd></div>' +
                 '</dl>' +
-                '<p class="spec-note">Пары и небольшие группы — по запросу. Бесплатные PDF и шпаргалки доступны в разделе <a href="#materials" class="inline-link" data-nav="materials">«Материалы»</a>.</p>' +
+                '<p class="spec-note">Пары и небольшие группы — по запросу. Бесплатные PDF и шпаргалки доступны в разделе <button type="button" class="text-btn" style="color:var(--accent);" data-nav="materials">«Материалы»</button>.</p>' +
               '</div>';
           }
         }
 
         var aboutPhotoSlot = document.getElementById('about-photo-slot');
         if (aboutPhotoSlot) {
-          if (isRealHttpUrl(cfg.photoUrl)) {
-            aboutPhotoSlot.innerHTML =
-              '<div class="photo-frame"><img src="' + escapeHtml(cfg.photoUrl) + '" alt="Арина — преподаватель немецкого языка" /></div>';
-          } else {
-            aboutPhotoSlot.innerHTML = '';
-          }
+          aboutPhotoSlot.innerHTML = hasPhoto
+            ? '<div class="photo-frame"><img src="' + escapeHtml(cfg.photoUrl) + '" alt="Арина — преподаватель немецкого языка" /></div>'
+            : '';
         }
 
         renderMaterials();
@@ -2449,7 +2421,8 @@
         if (!filtersEl || !gridEl) return;
 
         var list = state.config.materials || [];
-        var cats = ['Все'];
+        var fixedCats = ['Все', 'Врач', 'Ведомства', 'Повседневное', 'Речь'];
+        var cats = fixedCats.slice();
         for (var i = 0; i < list.length; i++) {
           if (list[i].category && cats.indexOf(list[i].category) === -1) {
             cats.push(list[i].category);
@@ -2461,7 +2434,7 @@
 
         filtersEl.innerHTML = cats.map(function (cat) {
           var active = cat === state.materialCategory;
-          return '<button type="button" class="filter-btn' + (active ? ' is-active' : '') + '" data-action="filter-materials" data-category="' + escapeHtml(cat) + '" aria-pressed="' + active + '">' + escapeHtml(cat) + '</button>';
+          return '<button type="button" class="filter-btn' + (active ? ' is-active' : '') + '" data-category="' + escapeHtml(cat) + '" aria-pressed="' + active + '">' + escapeHtml(cat) + '</button>';
         }).join('');
 
         var q = state.materialSearch.trim().toLowerCase();
@@ -2469,7 +2442,6 @@
           var matchCat = state.materialCategory === 'Все' || item.category === state.materialCategory;
           var matchQ = !q ||
             item.title.toLowerCase().indexOf(q) !== -1 ||
-            item.de.toLowerCase().indexOf(q) !== -1 ||
             item.description.toLowerCase().indexOf(q) !== -1 ||
             item.category.toLowerCase().indexOf(q) !== -1;
           return matchCat && matchQ;
@@ -2481,24 +2453,61 @@
         }
 
         gridEl.innerHTML = filtered.map(function (item) {
+          var label = item.buttonLabel || 'Открыть в Telegram ↗';
           return (
             '<article class="material-card">' +
               '<div>' +
                 '<div class="material-meta">' +
                   '<span class="badge">' + escapeHtml(item.category) + '</span>' +
-                  '<span style="font-size:12px; color:var(--muted);">PDF · Telegram</span>' +
+                  '<span style="font-size:12px; color:var(--muted);">PDF</span>' +
                 '</div>' +
                 '<h3>' + escapeHtml(item.title) + '</h3>' +
-                (item.de ? '<p class="material-de" lang="de">' + escapeHtml(item.de) + '</p>' : '') +
                 '<p class="material-desc">' + escapeHtml(item.description) + '</p>' +
               '</div>' +
-              '<button type="button" class="btn btn-secondary btn-full btn-sm" data-action="open-material" data-id="' + escapeHtml(item.id) + '">Открыть в Telegram ↗</button>' +
+              '<button type="button" class="btn btn-secondary btn-full btn-sm" data-action="open-material" data-id="' + escapeHtml(item.id) + '">' + escapeHtml(label) + '</button>' +
             '</article>'
           );
         }).join('');
       }
 
       /* ==================== 9. ФОРМА ЗАЯВКИ ==================== */
+      function setFormError(key, msg) {
+        var err = document.getElementById('err-' + key);
+        if (err) {
+          err.textContent = msg;
+          err.classList.toggle('is-visible', Boolean(msg));
+        }
+        var map = { name: 'f-name', contact: 'f-contact', goal: 'f-goal' };
+        if (map[key]) {
+          var input = document.getElementById(map[key]);
+          if (input) input.classList.toggle('is-error', Boolean(msg));
+        }
+      }
+
+      function showFormSuccess() {
+        var form = document.getElementById('application-form');
+        var box = document.getElementById('form-success');
+        if (form) form.style.display = 'none';
+        if (box) box.classList.add('is-visible');
+        showToast('Заявка отправлена');
+      }
+
+      function resetApplicationForm() {
+        var form = document.getElementById('application-form');
+        var box = document.getElementById('form-success');
+        var contactInput = document.getElementById('f-contact');
+        var teenHint = document.getElementById('teen-hint');
+        if (!form || !box) return;
+        form.reset();
+        if (contactInput) {
+          contactInput.type = 'text';
+          contactInput.placeholder = '@username в Telegram';
+        }
+        if (teenHint) teenHint.classList.remove('is-visible');
+        box.classList.remove('is-visible');
+        form.style.display = 'flex';
+      }
+
       function initApplicationForm() {
         var form = document.getElementById('application-form');
         if (!form) return;
@@ -2535,9 +2544,8 @@
           e.preventDefault();
           setFormError('general', '');
 
-          // Honeypot от спама
           var trap = document.getElementById('f-website');
-          if (trap && trap.value.trim() !== '') {
+          if ((trap && trap.value.trim() !== '') || (Date.now() - formOpenedAt < 900)) {
             showFormSuccess();
             return;
           }
@@ -2545,10 +2553,10 @@
           var nameEl = document.getElementById('f-name');
           var goalEl = document.getElementById('f-goal');
           var timeEl = document.getElementById('f-time');
+          var levelEl = document.getElementById('f-level');
           var consentEl = document.getElementById('f-consent');
           var method = form.querySelector('input[name="contactMethod"]:checked').value;
           var studentType = form.querySelector('input[name="studentType"]:checked').value;
-          var level = form.querySelector('input[name="level"]:checked').value;
 
           var firstInvalid = null;
 
@@ -2601,7 +2609,7 @@
             contactMethod: method,
             contact: contactVal,
             studentType: studentType,
-            level: level,
+            level: levelEl ? levelEl.value : 'Не знаю',
             goal: goalEl.value.trim(),
             preferredTime: timeEl.value.trim(),
             createdAt: new Date().toISOString()
@@ -2631,162 +2639,24 @@
         });
       }
 
-      function setFormError(key, msg) {
-        var err = document.getElementById('err-' + key);
-        if (err) {
-          err.textContent = msg;
-          err.classList.toggle('is-visible', Boolean(msg));
-        }
-        var map = { name: 'f-name', contact: 'f-contact', goal: 'f-goal' };
-        if (map[key]) {
-          var input = document.getElementById(map[key]);
-          if (input) input.classList.toggle('is-error', Boolean(msg));
-        }
-      }
-
-      function showFormSuccess() {
-        var form = document.getElementById('application-form');
-        var box = document.getElementById('form-success');
-        if (form) form.style.display = 'none';
-        if (box) box.classList.add('is-visible');
-        showToast('Заявка отправлена');
-      }
-
-      function resetApplicationForm() {
-        var form = document.getElementById('application-form');
-        var box = document.getElementById('form-success');
-        var contactInput = document.getElementById('f-contact');
-        var teenHint = document.getElementById('teen-hint');
-        if (!form || !box) return;
-        form.reset();
-        if (contactInput) {
-          contactInput.type = 'text';
-          contactInput.placeholder = '@username в Telegram';
-        }
-        if (teenHint) teenHint.classList.remove('is-visible');
-        box.classList.remove('is-visible');
-        form.style.display = 'flex';
-      }
-
-      /* ==================== 10. ВСТРОЕННАЯ ПАНЕЛЬ РЕДАКТИРОВАНИЯ (CMS) ==================== */
-      function openCms() {
-        state.draft = clone(state.config);
-        state.cmsOpen = true;
-        document.getElementById('cms-overlay').classList.add('is-open');
-        document.getElementById('cms-drawer').classList.add('is-open');
-        renderCmsBody();
-      }
-
-      function closeCms() {
-        state.cmsOpen = false;
-        document.getElementById('cms-overlay').classList.remove('is-open');
-        document.getElementById('cms-drawer').classList.remove('is-open');
-      }
-
-      function collectGeneralDraft() {
-        var v = function (id) {
-          var el = document.getElementById(id);
-          return el ? el.value.trim() : null;
-        };
-        if (v('cms-hero-title') === null) return;
-        state.draft.heroTitle = v('cms-hero-title') || DEFAULT_CONFIG.heroTitle;
-        state.draft.heroSubtitle = v('cms-hero-subtitle') || DEFAULT_CONFIG.heroSubtitle;
-        state.draft.price = v('cms-price') || DEFAULT_CONFIG.price;
-        state.draft.duration = v('cms-duration') || DEFAULT_CONFIG.duration;
-        state.draft.photoUrl = v('cms-photo');
-        state.draft.telegramChannelUrl = v('cms-tg-channel');
-        state.draft.telegramDirectUrl = v('cms-tg-direct');
-        state.draft.telegramDirectHandle = v('cms-tg-handle') || DEFAULT_CONFIG.telegramDirectHandle;
-        state.draft.email = v('cms-email') || DEFAULT_CONFIG.email;
-        state.draft.webhookUrl = v('cms-webhook');
-      }
-
-      function renderCmsBody() {
-        var body = document.getElementById('cms-body');
-        if (!body || !state.draft) return;
-
-        var tabs = document.querySelectorAll('.drawer-tab');
-        for (var i = 0; i < tabs.length; i++) {
-          var active = tabs[i].getAttribute('data-tab') === state.cmsTab;
-          tabs[i].classList.toggle('is-active', active);
-          tabs[i].setAttribute('aria-selected', String(active));
-        }
-
-        var d = state.draft;
-        if (state.cmsTab === 'general') {
-          body.innerHTML =
-            '<div class="cms-group">' +
-              '<p class="eyebrow">Первый экран</p>' +
-              '<div><label class="field-label" for="cms-hero-title">Заголовок</label><input id="cms-hero-title" class="input" type="text" value="' + escapeHtml(d.heroTitle) + '" /></div>' +
-              '<div><label class="field-label" for="cms-hero-subtitle">Подзаголовок</label><textarea id="cms-hero-subtitle" class="textarea">' + escapeHtml(d.heroSubtitle) + '</textarea></div>' +
-            '</div>' +
-            '<div class="cms-group">' +
-              '<p class="eyebrow">Стоимость и фото</p>' +
-              '<div class="segmented">' +
-                '<div><label class="field-label" for="cms-price">Цена</label><input id="cms-price" class="input" type="text" value="' + escapeHtml(d.price) + '" /></div>' +
-                '<div><label class="field-label" for="cms-duration">Длительность</label><input id="cms-duration" class="input" type="text" value="' + escapeHtml(d.duration) + '" /></div>' +
-              '</div>' +
-              '<div><label class="field-label" for="cms-photo">URL фотографии преподавателя (необязательно)</label><input id="cms-photo" class="input" type="url" placeholder="https://…" value="' + escapeHtml(d.photoUrl) + '" /></div>' +
-            '</div>' +
-            '<div class="cms-group">' +
-              '<p class="eyebrow">Контакты и приём заявок</p>' +
-              '<div><label class="field-label" for="cms-tg-channel">Ссылка на Telegram-канал</label><input id="cms-tg-channel" class="input" type="url" placeholder="https://t.me/…" value="' + escapeHtml(d.telegramChannelUrl) + '" /></div>' +
-              '<div class="segmented">' +
-                '<div><label class="field-label" for="cms-tg-handle">Ник в Telegram</label><input id="cms-tg-handle" class="input" type="text" value="' + escapeHtml(d.telegramDirectHandle) + '" /></div>' +
-                '<div><label class="field-label" for="cms-tg-direct">Прямая ссылка Telegram</label><input id="cms-tg-direct" class="input" type="url" placeholder="https://t.me/…" value="' + escapeHtml(d.telegramDirectUrl) + '" /></div>' +
-              '</div>' +
-              '<div><label class="field-label" for="cms-email">Email</label><input id="cms-email" class="input" type="email" value="' + escapeHtml(d.email) + '" /></div>' +
-              '<div><label class="field-label" for="cms-webhook">Webhook URL для формы (необязательно)</label><input id="cms-webhook" class="input" type="url" placeholder="https://formspree.io/f/…" value="' + escapeHtml(d.webhookUrl) + '" /></div>' +
-            '</div>';
-        } else {
-          body.innerHTML =
-            '<div class="cms-group">' +
-              '<p class="eyebrow">Добавить карточку PDF</p>' +
-              '<div><label class="field-label" for="cms-m-title">Название темы *</label><input id="cms-m-title" class="input" type="text" placeholder="Например, Почта и посылки" /></div>' +
-              '<div class="segmented">' +
-                '<div><label class="field-label" for="cms-m-de">Подзаголовок (DE)</label><input id="cms-m-de" class="input" type="text" placeholder="Bei der Post" /></div>' +
-                '<div><label class="field-label" for="cms-m-cat">Категория</label>' +
-                  '<select id="cms-m-cat" class="input">' +
-                    '<option value="Медицина">Медицина</option>' +
-                    '<option value="Документы и ведомства">Документы и ведомства</option>' +
-                    '<option value="Быт и жильё">Быт и жильё</option>' +
-                    '<option value="Живая речь">Живая речь</option>' +
-                  '</select>' +
-                '</div>' +
-              '</div>' +
-              '<div><label class="field-label" for="cms-m-desc">Описание пользы *</label><textarea id="cms-m-desc" class="textarea" style="min-height:70px;" placeholder="1–2 предложения о том, чем полезен материал"></textarea></div>' +
-              '<div><label class="field-label" for="cms-m-url">Ссылка на пост в Telegram</label><input id="cms-m-url" class="input" type="url" placeholder="https://t.me/…" /></div>' +
-              '<div><button type="button" class="btn btn-secondary btn-sm" data-action="cms-add-material">+ Добавить карточку</button></div>' +
-            '</div>' +
-            '<div class="cms-group">' +
-              '<p class="eyebrow">Текущие карточки (' + d.materials.length + ')</p>' +
-              d.materials.map(function (m) {
-                return (
-                  '<div class="cms-item-row">' +
-                    '<div style="min-width:0;">' +
-                      '<strong style="display:block; font-size:14px;">' + escapeHtml(m.title) + '</strong>' +
-                      '<span style="font-size:12px; color:var(--muted);">' + escapeHtml(m.category) + '</span>' +
-                    '</div>' +
-                    '<button type="button" class="btn btn-secondary btn-sm" data-action="cms-del-material" data-id="' + escapeHtml(m.id) + '">Удалить</button>' +
-                  '</div>'
-                );
-              }).join('') +
-            '</div>';
-        }
-      }
-
-      /* ==================== 11. ВНЕШНИЕ ССЫЛКИ (ЗАГЛУШКА / РЕАЛЬНАЯ) ==================== */
+      /* ==================== 10. ВНЕШНИЕ ССЫЛКИ ==================== */
       function handleExternalAction(type, materialId) {
         var cfg = state.config;
         if (type === 'material') {
-          var item = cfg.materials.filter(function (m) { return m.id === materialId; })[0];
+          var item = null;
+          for (var i = 0; i < cfg.materials.length; i++) {
+            if (cfg.materials[i].id === materialId) {
+              item = cfg.materials[i];
+              break;
+            }
+          }
           var url = (item && item.url) ? item.url : cfg.telegramChannelUrl;
           if (isRealHttpUrl(url)) {
             window.open(url, '_blank', 'noopener,noreferrer');
           } else {
             openInfoModal(
-              'Ссылка на материал ещё не задана',
-              'Чтобы кнопка «Открыть в Telegram ↗» вела на конкретный PDF-пост, укажите ссылку на Telegram-канал или карточку в панели «Редактировать контент».'
+              'Ссылка ещё не добавлена',
+              'Ссылки на материалы и Telegram-канал добавляются в редакторе контента перед публикацией сайта.'
             );
           }
           return;
@@ -2797,8 +2667,8 @@
             window.open(cfg.telegramChannelUrl, '_blank', 'noopener,noreferrer');
           } else {
             openInfoModal(
-              'Ссылка на Telegram-канал ещё не указана',
-              'Добавьте реальную ссылку на канал Deutsch mit Arina в панели «Редактировать контент» → «Основные настройки».'
+              'Ссылка на Telegram-канал не указана',
+              'Ссылку на канал можно добавить в редакторе контента во вкладке «Контакты и фото».'
             );
           }
           return;
@@ -2809,8 +2679,8 @@
             window.open(cfg.telegramDirectUrl, '_blank', 'noopener,noreferrer');
           } else {
             openInfoModal(
-              'Прямая ссылка Telegram ещё не указана',
-              'Добавьте проверенную ссылку на личный Telegram (например, https://t.me/ваш_ник) в панели «Редактировать контент».'
+              'Прямая ссылка Telegram не указана',
+              'Вы можете оставить заявку через форму на странице «Контакты», а прямую ссылку добавить в редакторе.'
             );
           }
           return;
@@ -2822,17 +2692,205 @@
           } else {
             openInfoModal(
               'Рабочий Email ещё не указан',
-              'Замените демонстрационный адрес на ваш реальный Email в панели «Редактировать контент» → «Основные настройки».'
+              'Вы можете оставить заявку через форму на странице «Контакты», а рабочий адрес указать в редакторе.'
             );
           }
         }
       }
 
-      /* ==================== 12. ДЕЛЕГИРОВАНИЕ СОБЫТИЙ ==================== */
+      /* ==================== 11. РЕДАКТОР КОНТЕНТА ==================== */
+      function openEditor() {
+        if (!state.editorUnlocked) {
+          openKeyModal();
+          return;
+        }
+        state.draft = clone(state.config);
+        state.editingMaterialId = null;
+        state.editorOpen = true;
+        document.getElementById('editor-overlay').classList.add('is-open');
+        document.getElementById('editor-drawer').classList.add('is-open');
+        renderEditorBody();
+      }
+
+      function closeEditor() {
+        state.editorOpen = false;
+        state.editingMaterialId = null;
+        document.getElementById('editor-overlay').classList.remove('is-open');
+        document.getElementById('editor-drawer').classList.remove('is-open');
+      }
+
+      function lockEditor() {
+        state.editorUnlocked = false;
+        safeRemove('session', UNLOCK_KEY);
+        closeEditor();
+        showToast('Редактор заблокирован');
+      }
+
+      function collectEditorTabDraft() {
+        if (!state.draft) return;
+        var val = function (id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : null;
+        };
+
+        if (state.editorTab === 'texts' && val('ed-hero-title') !== null) {
+          state.draft.heroTitle = val('ed-hero-title') || DEFAULT_CONFIG.heroTitle;
+          state.draft.heroSubtitle = val('ed-hero-subtitle') || DEFAULT_CONFIG.heroSubtitle;
+          state.draft.aboutText = val('ed-about-text') || DEFAULT_CONFIG.aboutText;
+          state.draft.price = val('ed-price') || DEFAULT_CONFIG.price;
+          state.draft.duration = val('ed-duration') || DEFAULT_CONFIG.duration;
+          state.draft.ctaTitle = val('ed-cta-title') || DEFAULT_CONFIG.ctaTitle;
+          state.draft.ctaText = val('ed-cta-text') || DEFAULT_CONFIG.ctaText;
+        } else if (state.editorTab === 'contacts' && val('ed-email') !== null) {
+          state.draft.telegramChannelUrl = val('ed-tg-channel');
+          state.draft.telegramDirectHandle = val('ed-tg-handle') || DEFAULT_CONFIG.telegramDirectHandle;
+          state.draft.telegramDirectUrl = val('ed-tg-direct');
+          state.draft.email = val('ed-email') || DEFAULT_CONFIG.email;
+          state.draft.webhookUrl = val('ed-webhook');
+        }
+      }
+
+      function renderEditorBody() {
+        var body = document.getElementById('editor-body');
+        if (!body || !state.draft) return;
+
+        var tabs = document.querySelectorAll('[data-editor-tab]');
+        for (var i = 0; i < tabs.length; i++) {
+          var active = tabs[i].getAttribute('data-editor-tab') === state.editorTab;
+          tabs[i].classList.toggle('is-active', active);
+          tabs[i].setAttribute('aria-selected', String(active));
+        }
+
+        var d = state.draft;
+        if (state.editorTab === 'texts') {
+          body.innerHTML =
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Первый экран</p>' +
+              '<div><label class="field-label" for="ed-hero-title">Заголовок</label><input id="ed-hero-title" class="input" type="text" value="' + escapeHtml(d.heroTitle) + '" /></div>' +
+              '<div><label class="field-label" for="ed-hero-subtitle">Подзаголовок</label><textarea id="ed-hero-subtitle" class="textarea">' + escapeHtml(d.heroSubtitle) + '</textarea></div>' +
+            '</div>' +
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Стоимость и длительность</p>' +
+              '<div class="segmented">' +
+                '<div><label class="field-label" for="ed-price">Цена занятия</label><input id="ed-price" class="input" type="text" value="' + escapeHtml(d.price) + '" /></div>' +
+                '<div><label class="field-label" for="ed-duration">Длительность</label><input id="ed-duration" class="input" type="text" value="' + escapeHtml(d.duration) + '" /></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Страница «Обо мне»</p>' +
+              '<div><label class="field-label" for="ed-about-text">Основной текст</label><textarea id="ed-about-text" class="textarea" style="min-height:110px;">' + escapeHtml(d.aboutText) + '</textarea></div>' +
+            '</div>' +
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Финальный призыв на главной</p>' +
+              '<div><label class="field-label" for="ed-cta-title">Заголовок</label><input id="ed-cta-title" class="input" type="text" value="' + escapeHtml(d.ctaTitle) + '" /></div>' +
+              '<div><label class="field-label" for="ed-cta-text">Текст</label><textarea id="ed-cta-text" class="textarea">' + escapeHtml(d.ctaText) + '</textarea></div>' +
+            '</div>';
+        } else if (state.editorTab === 'materials') {
+          var editingItem = null;
+          if (state.editingMaterialId) {
+            for (var k = 0; k < d.materials.length; k++) {
+              if (d.materials[k].id === state.editingMaterialId) {
+                editingItem = d.materials[k];
+                break;
+              }
+            }
+          }
+          var mTitle = editingItem ? editingItem.title : '';
+          var mCat = editingItem ? editingItem.category : 'Повседневное';
+          var mDesc = editingItem ? editingItem.description : '';
+          var mUrl = editingItem ? editingItem.url : '';
+          var mBtn = editingItem ? editingItem.buttonLabel : 'Открыть в Telegram ↗';
+
+          body.innerHTML =
+            '<div class="cms-group">' +
+              '<p class="eyebrow">' + (editingItem ? 'Редактировать карточку' : 'Добавить карточку материала') + '</p>' +
+              '<div><label class="field-label" for="ed-m-title">Название темы *</label><input id="ed-m-title" class="input" type="text" placeholder="Например, Почта и посылки" value="' + escapeHtml(mTitle) + '" /></div>' +
+              '<div class="segmented">' +
+                '<div><label class="field-label" for="ed-m-cat">Категория</label>' +
+                  '<select id="ed-m-cat" class="select">' +
+                    '<option value="Врач"' + (mCat === 'Врач' ? ' selected' : '') + '>Врач</option>' +
+                    '<option value="Ведомства"' + (mCat === 'Ведомства' ? ' selected' : '') + '>Ведомства</option>' +
+                    '<option value="Повседневное"' + (mCat === 'Повседневное' ? ' selected' : '') + '>Повседневное</option>' +
+                    '<option value="Речь"' + (mCat === 'Речь' ? ' selected' : '') + '>Речь</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div><label class="field-label" for="ed-m-btn">Текст кнопки</label>' +
+                  '<select id="ed-m-btn" class="select">' +
+                    '<option value="Открыть в Telegram ↗"' + (mBtn === 'Открыть в Telegram ↗' ? ' selected' : '') + '>Открыть в Telegram ↗</option>' +
+                    '<option value="Открыть материал"' + (mBtn === 'Открыть материал' ? ' selected' : '') + '>Открыть материал</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+              '<div><label class="field-label" for="ed-m-desc">Описание пользы (1–2 предложения) *</label><textarea id="ed-m-desc" class="textarea" style="min-height:74px;" placeholder="Чем полезен этот материал">' + escapeHtml(mDesc) + '</textarea></div>' +
+              '<div><label class="field-label" for="ed-m-url">Ссылка (URL)</label><input id="ed-m-url" class="input" type="url" placeholder="https://t.me/…" value="' + escapeHtml(mUrl) + '" /></div>' +
+              '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="save-material-item">' + (editingItem ? 'Обновить карточку' : '+ Добавить карточку') + '</button>' +
+                (editingItem ? '<button type="button" class="btn btn-secondary btn-sm" data-action="cancel-material-edit">Отмена</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Все карточки (' + d.materials.length + ')</p>' +
+              d.materials.map(function (m) {
+                return (
+                  '<div class="cms-item-row">' +
+                    '<div style="min-width:0;">' +
+                      '<strong style="display:block; font-size:14px;">' + escapeHtml(m.title) + '</strong>' +
+                      '<span style="font-size:12px; color:var(--muted);">' + escapeHtml(m.category) + ' · ' + escapeHtml(m.buttonLabel || 'Открыть в Telegram ↗') + '</span>' +
+                    '</div>' +
+                    '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+                      '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-material-item" data-id="' + escapeHtml(m.id) + '">Изм.</button>' +
+                      '<button type="button" class="btn btn-danger btn-sm" data-action="delete-material-item" data-id="' + escapeHtml(m.id) + '">Удалить</button>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>';
+        } else if (state.editorTab === 'contacts') {
+          var hasPhoto = isRealHttpUrl(d.photoUrl) || /^data:image\//i.test(String(d.photoUrl || ''));
+          body.innerHTML =
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Контакты и приём заявок</p>' +
+              '<div><label class="field-label" for="ed-tg-channel">Ссылка на Telegram-канал</label><input id="ed-tg-channel" class="input" type="url" placeholder="https://t.me/…" value="' + escapeHtml(d.telegramChannelUrl) + '" /></div>' +
+              '<div class="segmented">' +
+                '<div><label class="field-label" for="ed-tg-handle">Ник в Telegram</label><input id="ed-tg-handle" class="input" type="text" value="' + escapeHtml(d.telegramDirectHandle) + '" /></div>' +
+                '<div><label class="field-label" for="ed-tg-direct">Прямая ссылка Telegram</label><input id="ed-tg-direct" class="input" type="url" placeholder="https://t.me/…" value="' + escapeHtml(d.telegramDirectUrl) + '" /></div>' +
+              '</div>' +
+              '<div><label class="field-label" for="ed-email">Email</label><input id="ed-email" class="input" type="email" value="' + escapeHtml(d.email) + '" /></div>' +
+              '<div><label class="field-label" for="ed-webhook">Webhook URL для заявок (необязательно)</label><input id="ed-webhook" class="input" type="url" placeholder="https://formspree.io/f/…" value="' + escapeHtml(d.webhookUrl) + '" /></div>' +
+            '</div>' +
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Фотография преподавателя</p>' +
+              (hasPhoto ? '<img src="' + escapeHtml(d.photoUrl) + '" alt="Превью фото" class="cms-photo-preview" />' : '<p style="margin:0; font-size:13px; color:var(--muted);">Фото не загружено — на первом экране используется типографическая карточка.</p>') +
+              '<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">' +
+                '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">Загрузить фото<input type="file" id="ed-photo-file" accept="image/*" class="sr-only" /></label>' +
+                (hasPhoto ? '<button type="button" class="btn btn-danger btn-sm" data-action="remove-photo">Удалить фото</button>' : '') +
+              '</div>' +
+            '</div>';
+        } else {
+          body.innerHTML =
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Резервное копирование</p>' +
+              '<p style="margin:0; font-size:14px; color:var(--muted);">Вы можете скачать текущие настройки и карточки материалов в JSON-файл или загрузить ранее сохранённую копию.</p>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:10px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="export-config">Скачать deutsch-mit-arina-config.json</button>' +
+                '<label class="btn btn-secondary btn-sm" style="cursor:pointer;">Импортировать JSON<input type="file" id="ed-import-file" accept="application/json" class="sr-only" /></label>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cms-group">' +
+              '<p class="eyebrow">Сброс настроек</p>' +
+              '<p style="margin:0; font-size:14px; color:var(--muted);">Вернуть все тексты, цены, контакты и стартовые карточки материалов к исходному состоянию.</p>' +
+              '<div><button type="button" class="btn btn-danger btn-sm" data-action="reset-config">Сбросить к исходным текстам</button></div>' +
+            '</div>';
+        }
+      }
+
+      /* ==================== 12. ОБРАБОТЧИКИ СОБЫТИЙ ==================== */
       function initEvents() {
         document.addEventListener('click', function (e) {
-          // 1. Навигация по страницам (data-nav)
-          var navEl = e.target.closest('[data-nav]');
+          var target = e.target;
+
+          // 1. Навигация
+          var navEl = target.closest('[data-nav]');
           if (navEl) {
             e.preventDefault();
             navigateTo(navEl.getAttribute('data-nav'), {
@@ -2842,11 +2900,39 @@
             return;
           }
 
-          // 2. Действия (data-action)
-          var actionEl = e.target.closest('[data-action]');
+          // 2. FAQ аккордеон
+          var faqBtn = target.closest('[data-faq]');
+          if (faqBtn) {
+            var panelId = faqBtn.getAttribute('data-faq');
+            var panel = document.getElementById(panelId);
+            var expanded = faqBtn.getAttribute('aria-expanded') === 'true';
+            faqBtn.setAttribute('aria-expanded', String(!expanded));
+            if (panel) panel.classList.toggle('is-open', !expanded);
+            return;
+          }
+
+          // 3. Фильтры категорий материалов
+          var catBtn = target.closest('[data-category]');
+          if (catBtn) {
+            state.materialCategory = catBtn.getAttribute('data-category') || 'Все';
+            renderMaterials();
+            return;
+          }
+
+          // 4. Вкладки редактора
+          var tabBtn = target.closest('[data-editor-tab]');
+          if (tabBtn) {
+            collectEditorTabDraft();
+            state.editorTab = tabBtn.getAttribute('data-editor-tab') || 'texts';
+            renderEditorBody();
+            return;
+          }
+
+          // 5. Действия (data-action)
+          var actionEl = target.closest('[data-action]');
           if (!actionEl) {
-            // Клик по фону информационной модалки
-            if (e.target.id === 'info-modal') closeInfoModal();
+            if (target.id === 'info-modal') closeInfoModal();
+            if (target.id === 'key-modal') closeKeyModal();
             return;
           }
 
@@ -2854,156 +2940,209 @@
 
           if (action === 'toggle-mobile-menu') {
             toggleMobileMenu();
-          } else if (action === 'toggle-faq') {
-            var expanded = actionEl.getAttribute('aria-expanded') === 'true';
-            var panelId = actionEl.getAttribute('aria-controls');
-            var panel = document.getElementById(panelId);
-            actionEl.setAttribute('aria-expanded', String(!expanded));
-            if (panel) panel.classList.toggle('is-open', !expanded);
-          } else if (action === 'filter-materials') {
-            state.materialCategory = actionEl.getAttribute('data-category') || 'Все';
-            renderMaterials();
           } else if (action === 'open-material') {
             handleExternalAction('material', actionEl.getAttribute('data-id'));
           } else if (action === 'open-external') {
             handleExternalAction(actionEl.getAttribute('data-external-type'));
           } else if (action === 'reset-app-form') {
             resetApplicationForm();
-          } else if (action === 'open-cms') {
-            openCms();
-          } else if (action === 'close-cms') {
-            closeCms();
-          } else if (action === 'open-cms-from-modal') {
-            closeInfoModal();
-            openCms();
+          } else if (action === 'request-editor') {
+            if (state.editorUnlocked) {
+              openEditor();
+            } else {
+              openKeyModal();
+            }
+          } else if (action === 'close-key-modal') {
+            closeKeyModal();
+          } else if (action === 'toggle-key-visibility') {
+            var keyInput = document.getElementById('key-input');
+            if (keyInput) {
+              var isPass = keyInput.type === 'password';
+              keyInput.type = isPass ? 'text' : 'password';
+              actionEl.textContent = isPass ? 'Скрыть' : 'Показать';
+            }
+          } else if (action === 'close-editor') {
+            closeEditor();
+          } else if (action === 'lock-editor') {
+            lockEditor();
           } else if (action === 'close-info-modal') {
             closeInfoModal();
-          } else if (action === 'cms-tab') {
-            if (state.cmsTab === 'general') collectGeneralDraft();
-            state.cmsTab = actionEl.getAttribute('data-tab') || 'general';
-            renderCmsBody();
-          } else if (action === 'cms-add-material') {
-            var title = document.getElementById('cms-m-title').value.trim();
-            var de = document.getElementById('cms-m-de').value.trim();
-            var cat = document.getElementById('cms-m-cat').value;
-            var desc = document.getElementById('cms-m-desc').value.trim();
-            var url = document.getElementById('cms-m-url').value.trim();
-            if (!title || !desc) {
+          } else if (action === 'save-editor') {
+            collectEditorTabDraft();
+            state.config = clone(state.draft);
+            safeSet('local', CONFIG_KEY, JSON.stringify(state.config));
+            renderBindings();
+            showToast('Изменения сохранены');
+          } else if (action === 'save-material-item') {
+            var mTitle = document.getElementById('ed-m-title').value.trim();
+            var mCat = document.getElementById('ed-m-cat').value;
+            var mBtn = document.getElementById('ed-m-btn').value;
+            var mDesc = document.getElementById('ed-m-desc').value.trim();
+            var mUrl = document.getElementById('ed-m-url').value.trim();
+            if (!mTitle || !mDesc) {
               showToast('Укажите название темы и описание пользы');
               return;
             }
-            state.draft.materials.push({
-              id: 'm-' + Date.now(),
-              title: title,
-              de: de,
-              category: cat,
-              description: desc,
-              url: url
-            });
-            renderCmsBody();
-            showToast('Карточка добавлена. Нажмите «Сохранить»');
-          } else if (action === 'cms-del-material') {
+            if (state.editingMaterialId) {
+              for (var i = 0; i < state.draft.materials.length; i++) {
+                if (state.draft.materials[i].id === state.editingMaterialId) {
+                  state.draft.materials[i].title = mTitle;
+                  state.draft.materials[i].category = mCat;
+                  state.draft.materials[i].buttonLabel = mBtn;
+                  state.draft.materials[i].description = mDesc;
+                  state.draft.materials[i].url = mUrl;
+                  break;
+                }
+              }
+              state.editingMaterialId = null;
+              showToast('Карточка обновлена. Нажмите «Сохранить изменения»');
+            } else {
+              state.draft.materials.push({
+                id: 'm-' + Date.now(),
+                title: mTitle,
+                category: mCat,
+                buttonLabel: mBtn,
+                description: mDesc,
+                url: mUrl
+              });
+              showToast('Карточка добавлена. Нажмите «Сохранить изменения»');
+            }
+            renderEditorBody();
+          } else if (action === 'edit-material-item') {
+            state.editingMaterialId = actionEl.getAttribute('data-id');
+            renderEditorBody();
+          } else if (action === 'cancel-material-edit') {
+            state.editingMaterialId = null;
+            renderEditorBody();
+          } else if (action === 'delete-material-item') {
             var delId = actionEl.getAttribute('data-id');
             state.draft.materials = state.draft.materials.filter(function (m) { return m.id !== delId; });
-            renderCmsBody();
-            showToast('Карточка удалена. Нажмите «Сохранить»');
-          } else if (action === 'cms-save') {
-            if (state.cmsTab === 'general') collectGeneralDraft();
-            state.config = clone(state.draft);
-            safeSaveConfig(state.config);
-            renderBindings();
-            closeCms();
-            showToast('Изменения сохранены');
-          } else if (action === 'cms-export') {
-            if (state.cmsTab === 'general') collectGeneralDraft();
+            if (state.editingMaterialId === delId) state.editingMaterialId = null;
+            renderEditorBody();
+            showToast('Карточка удалена. Нажмите «Сохранить изменения»');
+          } else if (action === 'remove-photo') {
+            if (state.draft) state.draft.photoUrl = '';
+            renderEditorBody();
+            showToast('Фото удалено. Нажмите «Сохранить изменения»');
+          } else if (action === 'export-config') {
+            collectEditorTabDraft();
             var blob = new Blob([JSON.stringify(state.draft, null, 2)], { type: 'application/json' });
-            var linkUrl = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = linkUrl;
-            a.download = 'site-config.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(linkUrl);
-            showToast('Файл site-config.json экспортирован');
-          } else if (action === 'cms-reset') {
+            var blobUrl = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = 'deutsch-mit-arina-config.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(blobUrl);
+            showToast('Файл deutsch-mit-arina-config.json скачан');
+          } else if (action === 'reset-config') {
             state.draft = clone(DEFAULT_CONFIG);
             state.config = clone(DEFAULT_CONFIG);
-            safeClearConfig();
-            renderCmsBody();
+            state.editingMaterialId = null;
+            safeRemove('local', CONFIG_KEY);
             renderBindings();
-            showToast('Настройки сброшены по умолчанию');
+            renderEditorBody();
+            showToast('Настройки сброшены к исходным текстам');
           }
         });
 
         // Поиск по материалам
-        var searchEl = document.getElementById('materials-search');
-        if (searchEl) {
-          searchEl.addEventListener('input', function (e) {
+        var searchInput = document.getElementById('materials-search');
+        if (searchInput) {
+          searchInput.addEventListener('input', function (e) {
             state.materialSearch = e.target.value;
             renderMaterials();
           });
         }
 
-        // Импорт JSON в CMS
-        var importEl = document.getElementById('cms-import-file');
-        if (importEl) {
-          importEl.addEventListener('change', function (e) {
-            var file = e.target.files && e.target.files[0];
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function () {
-              try {
-                var parsed = JSON.parse(String(reader.result));
-                state.draft = mergeConfig(parsed);
-                state.config = clone(state.draft);
-                safeSaveConfig(state.config);
-                renderCmsBody();
-                renderBindings();
-                showToast('Конфигурация импортирована');
-              } catch (err) {
-                showToast('Ошибка: некорректный JSON-файл');
-              } finally {
-                importEl.value = '';
+        // Форма проверки ключа доступа
+        var keyForm = document.getElementById('key-form');
+        if (keyForm) {
+          keyForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var input = document.getElementById('key-input');
+            var err = document.getElementById('key-error');
+            if (!input) return;
+            if (verifyAccessKey(input.value)) {
+              input.value = '';
+              state.editorUnlocked = true;
+              safeSet('session', UNLOCK_KEY, '1');
+              closeKeyModal();
+              openEditor();
+            } else {
+              input.classList.add('is-error');
+              if (err) {
+                err.textContent = 'Неверный ключ доступа';
+                err.classList.add('is-visible');
               }
-            };
-            reader.readAsText(file);
+              input.focus();
+            }
           });
         }
 
-        // Закрытие по Escape
+        // Загрузка фото и импорт JSON внутри редактора
+        document.addEventListener('change', function (e) {
+          if (e.target && e.target.id === 'ed-photo-file') {
+            var photoFile = e.target.files && e.target.files[0];
+            if (!photoFile) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              if (state.draft) {
+                state.draft.photoUrl = String(reader.result || '');
+                renderEditorBody();
+                showToast('Фото загружено. Нажмите «Сохранить изменения»');
+              }
+            };
+            reader.readAsDataURL(photoFile);
+          } else if (e.target && e.target.id === 'ed-import-file') {
+            var jsonFile = e.target.files && e.target.files[0];
+            if (!jsonFile) return;
+            var jsonReader = new FileReader();
+            jsonReader.onload = function () {
+              try {
+                var parsed = JSON.parse(String(jsonReader.result));
+                state.draft = mergeConfig(parsed);
+                state.config = clone(state.draft);
+                safeSet('local', CONFIG_KEY, JSON.stringify(state.config));
+                renderBindings();
+                renderEditorBody();
+                showToast('Конфигурация импортирована');
+              } catch (err) {
+                showToast('Ошибка: некорректный JSON-файл');
+              }
+            };
+            jsonReader.readAsText(jsonFile);
+          }
+        });
+
+        // Горячие клавиши: Ctrl+Shift+E / Cmd+Shift+E и Escape
         document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'E' || e.key === 'e' || e.code === 'KeyE')) {
+            e.preventDefault();
+            if (state.editorUnlocked) {
+              openEditor();
+            } else {
+              openKeyModal();
+            }
+            return;
+          }
           if (e.key === 'Escape') {
             closeMobileMenu();
             closeInfoModal();
-            if (state.cmsOpen) closeCms();
+            closeKeyModal();
+            if (state.editorOpen) closeEditor();
           }
         });
       }
 
-      /* ==================== 13. ЗАПУСК ==================== */
-      function init() {
-        var yearEl = document.getElementById('footer-year');
-        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      /* ==================== 13. ИНИЦИАЛИЗАЦИЯ ==================== */
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-        renderBindings();
-        initApplicationForm();
-        initEvents();
-
-        var initialHash = '';
-        try {
-          initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-        } catch (e) {
-          initialHash = '';
-        }
-        navigateTo(PAGE_TITLES[initialHash] ? initialHash : 'home');
-      }
-
-      if (document.readyState !== 'loading') {
-        init();
-      } else {
-        document.addEventListener('DOMContentLoaded', init);
-      }
+      renderBindings();
+      initApplicationForm();
+      initEvents();
     })();
   </script>
 </body>
